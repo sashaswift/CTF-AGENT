@@ -3,6 +3,7 @@ __pycache__/
 *.pyc
 .env
 config.local.json
+config.json
 logs/*.log
 checkpoints/*.json
 attachments/*
