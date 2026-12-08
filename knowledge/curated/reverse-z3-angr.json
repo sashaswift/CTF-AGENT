@@ -1,0 +1,33 @@
+{
+  "id": "reverse-z3-angr",
+  "category": "reverse",
+  "title": "逆向：CrackMe 校验复杂时用 Z3/Angr 符号执行",
+  "tags": [
+    "reverse",
+    "z3",
+    "angr",
+    "符号执行",
+    "solver",
+    "crackme",
+    "约束"
+  ],
+  "triggers": [
+    "z3",
+    "angr",
+    "符号执行",
+    "solver",
+    "约束求解",
+    "crackme.*复杂",
+    "find.*avoid"
+  ],
+  "skill": "reverse-static-basic",
+  "budget": 5,
+  "playbook": [
+    "逆向出校验逻辑（逐字符/变换）后，把约束喂 z3：`z3.Solver` + `BitVec` 解输入",
+    "Angr 自动化：`project.factory.entry_state()` + `explore(find=成功地址, avoid=失败地址)` 求输入",
+    "z3 适合已知约束；angr 适合直接路径探索（无需完全逆向算法）"
+  ],
+  "status": "curated",
+  "lesson": "CrackMe 的校验可用 z3（逆向约束后）或 angr（符号执行路径探索）直接解出正确输入，避免手算。",
+  "applicability": "授权 CTF 中对应题型时使用。"
+}

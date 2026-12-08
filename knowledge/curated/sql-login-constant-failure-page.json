@@ -1,0 +1,44 @@
+{
+  "id": "sql-login-constant-failure-page",
+  "title": "登录表单失败页恒定：单比特 oracle 的 SQL 注入",
+  "category": "web-sql",
+  "tags": [
+    "web",
+    "sql",
+    "sqli",
+    "sql注入",
+    "login",
+    "登录",
+    "waf",
+    "过滤器",
+    "str_ireplace",
+    "双写",
+    "union",
+    "md5",
+    "恒定响应",
+    "单比特"
+  ],
+  "triggers": [
+    "blacklist\\s*=\\s*array",
+    "str_ireplace",
+    "hack admin password",
+    "username.*password.*submit",
+    "does not appear to be dynamic",
+    "name=\\s*[\"']?(?:password|passwd|pass|pwd)[\"']?",
+    "type=\\s*[\"']?password[\"']?"
+  ],
+  "skill": "sql-injection",
+  "budget": 8,
+  "playbook": [
+    "登录表单（有 username/password 输入框）时，先发恒真确认判定在 SQL 侧：`GET <form的action>?username=' or 1=1#&password=x`（**确认有黑名单**后才用 `/**/or/**/1=1#`；无过滤器证据时先用最简 `\" OR 1=1 #`）。返回 Login Success/变长页 → 直接泄漏或登录；失败再进下一步",
+    "记录失败页/成功页判据（状态码、长度、摘要），区分 500=SQL错误、基线长度=0行、变长=回显",
+    "用 sleep(3) 时间盲注确认哪个参数真的进了 SQL（无延迟就换参数/换引号上下文，不要继续换 payload）",
+    "拿到过滤器源码后先用 bypass_lab 求双写 payload（oorr/ununionion/seselectlect），再按原编码发送",
+    "确认回显列数后，一次 union 直接读库名+表名，再读列名，最后读数据；空表立刻换下一张表",
+    "能回显时优先 load_file 读 index.php / flag.php，直接从源码确认登录判定与 flag 位置",
+    "若判定在 PHP 侧（md5），把管理员口令整表导出并还原明文，再用真实凭据登录，不要继续伪造 union 行"
+  ],
+  "lesson": "登录题的失败页如果对所有输入都返回完全相同的正文摘要（只有成功时显示 flag），那么反馈只有 1 bit，微调 payload 无法获得梯度。正确做法：先把失败页/成功页的判据固定下来，再一次性构造必定成功的完整 payload。若 ' or 1=1# 这类恒真 payload 也失败，最可能的原因是口令校验不在 SQL 里，而在 PHP 侧（如 $row['password'] == md5($_POST['password'])），此时应改用 union 伪造整行；但如果伪造行也无法同时满足两侧比较，说明题目要求的是还原真实口令（Hack admin password 的字面意思）。过滤器若为“单趟、非重叠、替换为空”的黑名单，则双写复原：oorr→or、ununionion→union、seselectlect→select；且过滤是全局删词，password→passwd、information→infmation，写列名时同样要处理。",
+  "applicability": "仅适用于授权 CTF 靶场中“登录/单行查询 + 失败页恒定 + 已知或可疑 WAF”的题型。payload 需按目标实际过滤器求解后再使用。",
+  "status": "curated"
+}

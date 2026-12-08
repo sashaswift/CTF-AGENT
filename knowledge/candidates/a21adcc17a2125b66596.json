@@ -1,0 +1,25 @@
+{
+  "id": "a21adcc17a2125b66596",
+  "title": "运行复盘：题目.txt 中可能包含编码后的 flag（如 ROT13 或 base64）",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：题目.txt 中可能包含编码后的 flag（如 ROT13 或 base64）",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-29T10:43:28.772225+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261129_184217.json",
+      "evidence": [
+        {
+          "step": 3,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "c69acc7409525a8854ac641a922830f305f85f38841aa1c55cbe2c772166d847"
+        }
+      ]
+    }
+  ]
+}

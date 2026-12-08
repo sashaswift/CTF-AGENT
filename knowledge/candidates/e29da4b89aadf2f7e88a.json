@@ -1,0 +1,25 @@
+{
+  "id": "e29da4b89aadf2f7e88a",
+  "title": "运行复盘：使用 base64 命令直接读取文件内容并编码以绕过过滤",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：使用 base64 命令直接读取文件内容并编码以绕过过滤",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-27T04:30:50.474688+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261127_121432.json",
+      "evidence": [
+        {
+          "step": 40,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "50e0a6ed1d71661f9507a20806e252b7fa2ca93f268b2f5b53e238665759d874"
+        }
+      ]
+    }
+  ]
+}

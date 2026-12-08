@@ -1,0 +1,33 @@
+{
+  "id": "crypto-rsa-factordb",
+  "title": "RSA：n 可分解（factordb / 小因子 / p 与 q 接近）",
+  "category": "crypto-rsa",
+  "tags": [
+    "crypto",
+    "rsa",
+    "分解",
+    "factordb",
+    "费马",
+    "p q 接近",
+    "小因子"
+  ],
+  "triggers": [
+    "rsa.*分解",
+    "factordb",
+    "\\bp\\s*q",
+    "n\\s*分解",
+    "费马",
+    "接近"
+  ],
+  "skill": "crypto-rsa-basic",
+  "budget": 3,
+  "playbook": [
+    "先把 n 丢 factordb（http://factordb.com）看是否已知分解；或用 yafu/msieve 小因子",
+    "p 与 q 接近（|p-q| 小）用费马分解；p-1 / p+1 光滑用 Pollard",
+    "在线：factordb API；离线：`yafu factor(n)`、sage `factor(n)`",
+    "分解出 p,q 后 `d=inverse(e, (p-1)*(q-1))`，`m=pow(c,d,n)`"
+  ],
+  "lesson": "RSA 先试 factordb/费马：n 能被分解就全盘皆解。",
+  "applicability": "授权 CTF 中 RSA 模数 n 较弱可分解的场景。",
+  "status": "curated"
+}

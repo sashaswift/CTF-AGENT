@@ -1,0 +1,25 @@
+{
+  "id": "7c729f0aada6bedf5320",
+  "title": "运行复盘：登录判定在 PHP 侧 md5，union 伪造整行 (1,'admin',md5('admin')) 且 password=[REDACTED]",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：登录判定在 PHP 侧 md5，union 伪造整行 (1,'admin',md5('admin')) 且 password=[REDACTED]",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-18T03:18:38.666490+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261118_111507.json",
+      "evidence": [
+        {
+          "step": 40,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "fda270794da32d5ddbc6174bf893ebd8d160e698771cac719a80c6840694f0ce"
+        }
+      ]
+    }
+  ]
+}

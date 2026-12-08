@@ -1,0 +1,38 @@
+{
+  "id": "0c4ffc99e7d7e6e96b4b",
+  "title": "运行复盘：natas19 的 admin session id 是 hex(\"<id>-admin\")，id 在 1..maxid",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：natas19 的 admin session id 是 hex(\"<id>-admin\")，id 在 1..maxid",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-05T11:48:04.389561+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261205_194655.json",
+      "evidence": [
+        {
+          "step": 2,
+          "action": "run_python",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "4010c24472dbdc4272c013a595b976629a1ab098a5a6a452653709859f8ec852"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261207_223720.json",
+      "evidence": [
+        {
+          "step": 2,
+          "action": "run_python",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "4010c24472dbdc4272c013a595b976629a1ab098a5a6a452653709859f8ec852"
+        }
+      ]
+    }
+  ]
+}

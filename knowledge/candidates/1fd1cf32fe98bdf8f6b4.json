@@ -1,0 +1,25 @@
+{
+  "id": "1fd1cf32fe98bdf8f6b4",
+  "title": "运行复盘：目标URL的初始响应可能包含直接泄露的flag或源码线索",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：目标URL的初始响应可能包含直接泄露的flag或源码线索",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-25T02:48:23.423813+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261125_104811.json",
+      "evidence": [
+        {
+          "step": 1,
+          "action": "http_request",
+          "ok": false,
+          "status": null,
+          "exit_code": 127,
+          "observation_sha256": "0da526ccc595f575439ddc9ed2cd2007b5442a8e9c653c6ffa260f0aac5c5200"
+        }
+      ]
+    }
+  ]
+}

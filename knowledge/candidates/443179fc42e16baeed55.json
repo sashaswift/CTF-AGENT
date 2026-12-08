@@ -1,0 +1,25 @@
+{
+  "id": "443179fc42e16baeed55",
+  "title": "运行复盘：之前 union 失败可能因 %23 后紧跟 & 导致注释未生效；在 %23 后加空格再跟 & 让 # 注释生效",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：之前 union 失败可能因 %23 后紧跟 & 导致注释未生效；在 %23 后加空格再跟 & 让 # 注释生效",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-18T01:26:59.379760+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261118_092516.json",
+      "evidence": [
+        {
+          "step": 30,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "5ae661eac4d78eb7cede7753780aa0757b45f3f50a133b11cccde392bb371f6b"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "sql-union-exfiltration",
+  "title": "SQL 注入：UNION 导出（列数 → 表 → 列 → 数据）",
+  "category": "web-sql",
+  "tags": ["sql", "sqli", "union", "列数", "order by", "information_schema", "导出"],
+  "triggers": [
+    "union\\s+select",
+    "ununionion",
+    "order\\s+by",
+    "information_schema",
+    "列数"
+  ],
+  "skill": "sql-injection",
+  "budget": 6,
+  "playbook": [
+    "确定列数：`order by N#` 二分，或 `union select 1,2,3...#` 逐个试",
+    "确认回显落在哪几列，再把目标字段放进去",
+    "导出顺序 db() → tables → columns → 具体数据；空表立刻换下一张",
+    "表/列名被过滤器改词时用 bypass_lab 双写：password→passwoorrd、information→infoorrmation"
+  ],
+  "lesson": "union 导出的步数取决于顺序：先列数、再回显位置，最后一次性读目标字段。信息太多时用 group_concat(...) 和 0x3a 分隔符合并，避免逐行。",
+  "applicability": "授权 SQL 注入题中，注入点有数据回显、且列数与表结构可枚举的题型。",
+  "status": "curated"
+}

@@ -36,8 +36,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--question", help="题目文本描述")
     parser.add_argument("--question-file", help="从文件读取题目描述，例如 question.txt")
     parser.add_argument("--config", default="config.json", help="配置文件路径，默认 config.json")
-    parser.add_argument("--resume", help="从 checkpoints/*.json 恢复")
+    parser.add_argument("--resume", help="从 checkpoints/*.json 恢复；已结束的运行会自动延长预算继续跑")
     parser.add_argument("--max-steps", type=int, help="覆盖配置中的最大步数")
+    parser.add_argument("--prior-runs", type=int, help="载入最近 N 次同靶场运行作为历史参考（默认取配置，0 表示关闭）")
+    parser.add_argument("--no-prior", action="store_true", help="不载入跨运行历史")
+    parser.add_argument("--flag-prefix", help="flag 前缀，逗号分隔，例如 vmc；用于识别 vmc[...] 这类格式")
     parser.add_argument("--debug", action="store_true", help="启用 DEBUG 日志")
     return parser.parse_args()
 
@@ -84,6 +87,14 @@ def main() -> int:
     config = load_config(args.config)
     if args.debug:
         config.agent.debug = True
+    if args.no_prior:
+        config.agent.prior_runs = 0
+    elif args.prior_runs is not None:
+        config.agent.prior_runs = max(0, args.prior_runs)
+    flag_prefixes: tuple = ()
+    if args.flag_prefix:
+        flag_prefixes = tuple(part.strip() for part in args.flag_prefix.split(",") if part.strip())
+        config.agent.flag_prefixes = flag_prefixes
     log_file = setup_logging(config.agent.log_dir, debug=config.agent.debug)
     LOGGER.info("日志文件: %s", log_file)
 
@@ -99,6 +110,9 @@ def main() -> int:
     agent = CtfReactAgent(config, tools)
 
     challenge = None if args.resume else build_challenge(args)
+    if challenge and flag_prefixes:
+        hint = "flag 格式前缀：" + "、".join(p.upper() for p in flag_prefixes) + "（形如 vmc{...} 或 vmc[...]）"
+        challenge["description"] = (challenge.get("description") or "") + "\n" + hint
     if challenge and health_error:
         challenge["environment_warning"] = health_error
 
@@ -110,6 +124,9 @@ def main() -> int:
 
     print("\n========== CTF-Agent 运行结束 ==========")
     print("Checkpoint:", final_state.get("checkpoint_file"))
+    prior = final_state.get("prior") or {}
+    if prior.get("count"):
+        print("历史参考:", f"{prior['count']} 条此前尝试", prior.get("runs") or [])
     print("Flag 候选:", final_state.get("flag_candidates"))
     print("最终答案:", final_state.get("final_answer"))
     if final_state.get("error"):

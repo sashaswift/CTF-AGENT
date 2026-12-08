@@ -1,0 +1,32 @@
+{
+  "id": "web-natas17-time-blind-sql",
+  "category": "web-sql",
+  "title": "Natas17 时间盲注：exists 回显被注释，用 IF(...,SLEEP(1),0) 二分",
+  "tags": [
+    "web",
+    "natas",
+    "sql",
+    "时间盲注",
+    "sleep",
+    "mysqli",
+    "boolean"
+  ],
+  "triggers": [
+    "natas17",
+    "//echo",
+    "mysqli_num_rows",
+    "check existence",
+    "executing query"
+  ],
+  "skill": "sql-injection",
+  "budget": 3,
+  "playbook": [
+    "源码把 `echo \"This user exists\"` 注释掉了，页面无任何回显；query 仍是 `username=\"...\"`，`?debug=1` 只回显 query，不能靠 exists/报错判断",
+    "先验证时间 oracle：`natas18\" AND IF(1=1,SLEEP(1),0)#` 应比 `1=2` 慢约 1 秒；用 time.monotonic 测，阈值 0.7s",
+    "取字符：`natas18\" AND IF(ASCII(substr(password,<pos>,1))><mid>,SLEEP(1),0)#`，在**一个 run_python 脚本**里二分 32 位；用 Session、timeout 300",
+    "不要用 exists/union/报错注入/sqlmap；http_request 的 timeout 上限是 60，长脚本用 run_python"
+  ],
+  "lesson": "natas17 把 exists 回显注释掉，只剩时间差；用 IF(条件,SLEEP(1),0) 构造布尔 oracle，测响应耗时逐位二分。",
+  "applicability": "授权 CTF/Natas 中登录/查询无回显、但可执行 SLEEP 的盲注题。",
+  "status": "curated"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "web-natas27-username-truncation",
+  "category": "web-sql",
+  "title": "Natas27：varchar(64) 用户名截断 + MySQL 忽略尾随空格，dumpData(trim) 泄露 natas28",
+  "tags": [
+    "web",
+    "natas",
+    "sql",
+    "username truncation",
+    "varchar",
+    "尾随空格",
+    "dumpData"
+  ],
+  "triggers": [
+    "natas27",
+    "varchar(64)",
+    "substr",
+    "trim",
+    "dumpData"
+  ],
+  "skill": "sql-injection",
+  "budget": 2,
+  "playbook": [
+    "源码：`users.username varchar(64)`；`createUser` 用 `substr($usr,0,64)`，DB 也截断；MySQL 比较 VARCHAR 时**忽略尾随空格**",
+    "造一个用户：`username = 'natas28' + 57 空格 + 'x'`（长度>64，substr 后存成 `natas28+57空格`），password 随便",
+    "再用 `username = 'natas28' + 57 空格`（以空格结尾）登录：MySQL 忽略尾随空格匹配到该行，触发 `dumpData(trim->natas28)` 返回**真实的 natas28 行**（含 natas28 口令）",
+    "在**一个 run_python 脚本**里完成（创建->登录->过滤自己的口令只留 natas28）；不要 SQL 注入/sqlmap"
+  ],
+  "lesson": "natas27 用 varchar(64)+substr 截断用户名，MySQL 忽略尾随空格比较；造 natas28+空格 用户再登录触发 dumpData(trim) 泄露 natas28 口令。",
+  "applicability": "授权 CTF/Natas 中 varchar(64) 用户名截断 + MySQL 尾随空格比较 + dumpData(trim) 的题。",
+  "status": "curated"
+}

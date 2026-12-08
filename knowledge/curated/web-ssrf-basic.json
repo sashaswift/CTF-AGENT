@@ -1,0 +1,29 @@
+{
+  "id": "web-ssrf-basic",
+  "title": "SSRF：探测内网/读取本地文件/协议利用",
+  "category": "web-ssrf",
+  "tags": ["web", "ssrf", "curl", "url 抓取", "图片代理", "gopher", "file://", "内网", "127.0.0.1", "localhost"],
+  "triggers": [
+    "ssrf",
+    "url\\s*抓取",
+    "图片.*url",
+    "curl.*url",
+    "gopher",
+    "file://",
+    "127.0.0.1",
+    "localhost",
+    "回调"
+  ],
+  "skill": "ssrf",
+  "budget": 5,
+  "playbook": [
+    "确认 SSRF：把参数设成 `http://127.0.0.1/`、`http://localhost/` 看是否回显/延时",
+    "读本地文件：`file:///etc/passwd`、`file:///flag`",
+    "扫内网：`http://127.0.0.1:PORT/`、`http://172.17.0.0/`，探测常见服务端口与 flag 服务",
+    "有过滤时：`http://0.0.0.0`、`http://[::1]`、`http://2130706433`(127.0.0.1)、短域名、@ 绕过、双重编码",
+    "需要 RCE 或读内部：`gopher://`/`dict://` 打 Redis/内网服务，或 dict 探端口"
+  ],
+  "lesson": "SSRF 先本地 file:// 读文件、再扫 127.0.0.1 内网服务；绕过过滤用 IP 各种等价写法。",
+  "applicability": "授权 CTF 中 URL 抓取/图片代理/回调等 SSRF 场景。",
+  "status": "curated"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "cdeb2b74a72f628329d4",
+  "title": "运行复盘：使用命令注入手法读取flag文件，尝试使用不同的分隔符和绕过技术",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：使用命令注入手法读取flag文件，尝试使用不同的分隔符和绕过技术",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-27T10:18:00.356352+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261127_175616.json",
+      "evidence": [
+        {
+          "step": 37,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "8e879cf375678b7e92a92feab9fc77f920d76d618e29190377f135dfb9b8c05c"
+        }
+      ]
+    }
+  ]
+}

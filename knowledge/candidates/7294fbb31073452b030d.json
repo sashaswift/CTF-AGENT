@@ -1,0 +1,25 @@
+{
+  "id": "7294fbb31073452b030d",
+  "title": "运行复盘：尝试使用GET请求和不同的命令分隔符来验证注入点，可能因请求方法不同而获得新响应",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：尝试使用GET请求和不同的命令分隔符来验证注入点，可能因请求方法不同而获得新响应",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-27T07:49:57.104465+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261127_153659.json",
+      "evidence": [
+        {
+          "step": 37,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "a8dbc6c6e6dbaea835ac0e4bb2ad697cb5d03a651945d5339f6a0aae16f6d672"
+        }
+      ]
+    }
+  ]
+}

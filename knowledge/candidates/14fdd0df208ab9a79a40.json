@@ -1,0 +1,25 @@
+{
+  "id": "14fdd0df208ab9a79a40",
+  "title": "运行复盘：and/or 被过滤，但 && 是 MySQL 的 and 替代符未被过滤，admin' && '1'='1 使 username 侧恒真，password 侧自然闭合，查询返回 ",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：and/or 被过滤，但 && 是 MySQL 的 and 替代符未被过滤，admin' && '1'='1 使 username 侧恒真，password 侧自然闭合，查询返回 admin 行→成功页",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-24T12:03:58.014719+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261124_200044.json",
+      "evidence": [
+        {
+          "step": 40,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "f72023a89522c672ac238e92ada2548db72213110f1eea7dc9711e1fba1c7cec"
+        }
+      ]
+    }
+  ]
+}

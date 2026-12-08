@@ -1,0 +1,26 @@
+{
+  "id": "sql-load-file-source",
+  "title": "SQL 注入：用 load_file 读源码/flag 文件",
+  "category": "web-sql",
+  "tags": ["sql", "sqli", "load_file", "读源码", "flag.php", "secure_file_priv"],
+  "triggers": [
+    "load_file",
+    "flag\\.php",
+    "读源码",
+    "secure_file_priv",
+    "\\/flag"
+  ],
+  "skill": "sql-injection",
+  "budget": 4,
+  "playbook": [
+    "有 union 回显时直接 `union select 1,load_file('/var/www/html/index.php'),3#` 读源码",
+    "依次试 /var/www/html/flag.php、/flag、/flag.txt、/etc/passwd",
+    "load_file 返回 NULL 时先查 @@secure_file_priv、current_user()、FILE 权限",
+    "**load_file 不含黑名单词，不要双写**（looad_file 是错误函数名→500）；secure_file_priv 限定目录时，flag 文件往往就放在那个目录，直接 load_file 读它",
+    "路径里含被删词（如 flag）时用 0x hex：/var/lib/mysql-files/flag → 0x2f7661722f6c69622f6d7973716c2d66696c65732f666c6167",
+    "读源码能一次确定登录判定与 flag 位置，优先于目录扫描"
+  ],
+  "lesson": "源码泄露题最快的路径不是扫目录，而是用已有回显 load_file 读源码——一次就能看到真实判定与 flag 位置。需要 FILE 权限且 secure_file_priv 未限制目录。注意两点：load_file 函数名不要双写；路径里的 flag 等被删词要用 hex。",
+  "applicability": "授权 SQL 注入题中，有 union 回显且想确认后端判定/flag 位置时使用。",
+  "status": "curated"
+}

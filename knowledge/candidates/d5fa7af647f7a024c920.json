@@ -1,0 +1,25 @@
+{
+  "id": "d5fa7af647f7a024c920",
+  "title": "运行复盘：尝试先反转字符串再进行 hex 解码",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：尝试先反转字符串再进行 hex 解码",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-05T11:07:01.415605+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261205_184037.json",
+      "evidence": [
+        {
+          "step": 11,
+          "action": "run_python",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "a5d634dc7c318b31336e10cb2c0df96cd701ce9bdbd0865356516cb452f01048"
+        }
+      ]
+    }
+  ]
+}

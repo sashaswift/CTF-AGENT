@@ -1,0 +1,24 @@
+{
+  "id": "web-source-disclosure-html-comment",
+  "title": "源码泄露：HTML 注释暴露 source 文件（<!--xxx.php-->）→ 先读它再判断文件包含",
+  "category": "web-source-disclosure",
+  "tags": ["web", "源码泄露", "source.php", "html注释", "hint.php", "文件包含", "include", "whitelist"],
+  "triggers": [
+    "<!--[^>]*\\.php\\s*-->",
+    "source.php",
+    "hint.php",
+    "\\bindex\\.php\\b",
+    "\\bflag\\.php\\b"
+  ],
+  "skill": "source-disclosure",
+  "budget": 4,
+  "playbook": [
+    "页面 HTML 注释里出现 `<!--source.php-->` / `<!--hint.php-->` 是常见提示：直接 GET 该文件读源码",
+    "源码常含 whitelist + `include $_REQUEST['file']`（文件包含）：见 web-file-inclusion-whitelist-trim",
+    "若有 hint.php 提示 flag 文件名（如 'flag in ffffllllaaaagggg'），用白名单 '?' 截断 + 路径穿越读取：`file=source.php?/../../../../ffffllllaaaagggg`",
+    "不要因为首页有 cmd/登录表单就跳去命令注入或 SQL 注入；先读完源码再定题型"
+  ],
+  "lesson": "HTML 注释暴露 .php 文件是最强的入口线索，优先 GET 它。源码里若有 whitelist+include，就是文件包含题，别被首页的 cmd/登录表单带偏。",
+  "applicability": "授权靶场中首页/错误页 HTML 注释指向源码文件的情况。",
+  "status": "curated"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "crypto-rsa-wiener-attack",
+  "title": "RSA：Wiener 攻击（大 d / 小私钥指数）",
+  "category": "crypto-rsa",
+  "tags": [
+    "crypto",
+    "rsa",
+    "wiener",
+    "连分数",
+    "d 小",
+    "私钥指数"
+  ],
+  "triggers": [
+    "wiener",
+    "\\bd\\s*小",
+    "私钥指数小",
+    "连分数",
+    "d\\s*<",
+    "rsa.*小.*d"
+  ],
+  "skill": "crypto-rsa-basic",
+  "budget": 3,
+  "playbook": [
+    "私钥指数 d 较小（d < n^0.292）可用 Wiener 连分数攻击求 d",
+    "工具：`owiener`、sage `wiener`、`rsa-wiener-attack` 脚本",
+    "先看参数：n 很大、e 很大接近 n、d 未知且小 ⇒ 试 Wiener",
+    "求出 d 后直接 `pow(c, d, n)` 解密"
+  ],
+  "lesson": "e 很大（接近 n）、d 很小是 Wiener 攻击的特征，用连分数恢复 d。",
+  "applicability": "授权 CTF 中 RSA 私钥指数较小的场景。",
+  "status": "curated"
+}

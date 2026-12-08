@@ -1,0 +1,26 @@
+{
+  "id": "sql-error-injection-fallbacks",
+  "title": "SQL 注入：extractvalue/updatexml 被拦时的其它报错函数",
+  "category": "web-sql",
+  "tags": ["sql", "sqli", "报错注入", "extractvalue", "updatexml", "floor", "exp", "GTID_SUBSET", "geometrycollection", "error based"],
+  "triggers": [
+    "extractvalue.*被拦",
+    "updatexml.*被拦",
+    "报错函数被拦",
+    "报错注入.*失败",
+    "error function blocked",
+    "extractvalue.*不行",
+    "updatexml.*不行"
+  ],
+  "skill": "sql-injection",
+  "budget": 4,
+  "playbook": [
+    "extractvalue / updatexml 被 WAF 拦时，报错注入仍可用其它函数，保持注入点与闭合符不变",
+    "依次试：`floor(rand(0)*2) group by`（重复键错误）、`exp(~(select ...))`、`GTID_SUBSET(...,1)`、`geometrycollection(...)`、`ST_LatFromGeoHash(...)`",
+    "每个报错函数把要导出的表达式放进参数里，一次验证一个函数是否带回显",
+    "报错正文为空（被抑制/统一失败页）时退到布尔或时间盲注"
+  ],
+  "lesson": "报错注入不只有 extractvalue/updatexml。WAF 常只拦这两个常见函数；换 floor(rand(0)*2) group by、exp(~(...))、GTID_SUBSET、geometrycollection、ST_LatFromGeoHash 等同样能把数据带进错误信息。若报错正文为空则是错误被抑制，退到布尔/时间盲注。",
+  "applicability": "授权 SQL 注入题中，报错信息能回显但常见报错函数被 WAF 拦截的场景。",
+  "status": "curated"
+}

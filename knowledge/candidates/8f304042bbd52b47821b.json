@@ -1,0 +1,25 @@
+{
+  "id": "8f304042bbd52b47821b",
+  "title": "运行复盘：通过双写绕过黑名单过滤器，构造等价 payload 以触发 SQL 注入",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：通过双写绕过黑名单过滤器，构造等价 payload 以触发 SQL 注入",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-01T16:19:45.339987+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261202_000117.json",
+      "evidence": [
+        {
+          "step": 18,
+          "action": "bypass_lab",
+          "ok": true,
+          "status": null,
+          "exit_code": null,
+          "observation_sha256": "c0fd6f47142719412017aea51e6a8224113c309c7543b5cac8bc83d84745196f"
+        }
+      ]
+    }
+  ]
+}

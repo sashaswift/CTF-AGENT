@@ -1,0 +1,25 @@
+{
+  "id": "82a1470b9b91e9542e01",
+  "title": "运行复盘：修正命令中的引号转义以正确生成 PHAR 文件",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：修正命令中的引号转义以正确生成 PHAR 文件",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-07T10:02:27.567169+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261207_175519.json",
+      "evidence": [
+        {
+          "step": 20,
+          "action": "run_command",
+          "ok": false,
+          "status": null,
+          "exit_code": 255,
+          "observation_sha256": "44f0b6d46f0af087b5e7d27965c950ff495e86e4b2125989cddad7a414a6181d"
+        }
+      ]
+    }
+  ]
+}

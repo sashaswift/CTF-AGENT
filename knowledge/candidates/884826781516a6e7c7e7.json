@@ -1,0 +1,38 @@
+{
+  "id": "884826781516a6e7c7e7",
+  "title": "运行复盘：natas21 共站 experimenter 可写共享 session，注入 admin=1 即成 admin",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：natas21 共站 experimenter 可写共享 session，注入 admin=1 即成 admin",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-05T14:56:04.804320+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261205_225554.json",
+      "evidence": [
+        {
+          "step": 2,
+          "action": "run_python",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "0a722fa3e72d20d7b053fa1635854f85adaa18bfdb06722dcac7479d285c70b2"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261207_224104.json",
+      "evidence": [
+        {
+          "step": 2,
+          "action": "run_python",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "ba6184c4595e7ba5b63b5d1abf719d88c4114df7b09c015c600d77b6cb4321b2"
+        }
+      ]
+    }
+  ]
+}

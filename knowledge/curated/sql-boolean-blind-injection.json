@@ -1,0 +1,37 @@
+{
+  "id": "sql-boolean-blind-injection",
+  "title": "SQL 注入：布尔/时间盲注（无回显时逐位导出）",
+  "category": "web-sql",
+  "tags": [
+    "sql",
+    "sqli",
+    "盲注",
+    "boolean",
+    "and 1=1",
+    "substr",
+    "时间盲注",
+    "sleep"
+  ],
+  "triggers": [
+    "and\\s+1\\s*=\\s*1",
+    "and\\s+1\\s*=\\s*2",
+    "\\b盲注\\b",
+    "\\bsubstr\\s*\\(",
+    "sleep\\s*\\(",
+    "this user (?:doesn['’]?t )?exist",
+    "check existence"
+  ],
+  "skill": "sql-injection",
+  "budget": 8,
+  "playbook": [
+    "先确认判据：同一参数 `and 1=1#` 与 `and 1=2#` 的响应必须不同；页面只回显 exists / doesn't exist 时，这两个就是 1 bit oracle",
+    "确认引号上下文：单引号全失败就试双引号（如 `<user>\" and 1=1#`）；源码支持 `?debug=1` 时先加 debug 看完整 query，确认列名与引号",
+    "已知列名时直接 `substr(password,N,1)`（未知列用 `substr((select ...),N,1)`）逐位猜；先试常见字符集再二分，一次只改一个位置",
+    "口令有 32 位时不要每步发一个请求：写一个 run_python/run_command 脚本，循环每个位置二分 ASCII 并判断 exists / doesn't exist，一次跑完输出",
+    "过滤器删词时把 select/union/where 双写；# 注释按传输方式写（urlencoded 用 %23）",
+    "无回显时用时间盲注：`and if(cond,sleep(3),0)#`，重复多次取中位数排除抖动"
+  ],
+  "lesson": "布尔盲注的前提是存在稳定判据（真/假响应可区分）。像 exists / doesn't exist 这种 1 bit 页面，先确认引号上下文，再把 32 位口令的二分循环放进一个脚本里，避免每步只推进一个字符。",
+  "applicability": "授权 SQL 注入题中，无数据回显、但有可区分响应（页面/长度/时间）的注入点。",
+  "status": "curated"
+}

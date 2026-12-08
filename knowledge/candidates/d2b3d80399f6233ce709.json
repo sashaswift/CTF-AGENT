@@ -1,0 +1,25 @@
+{
+  "id": "d2b3d80399f6233ce709",
+  "title": "运行复盘：首页包含登录表单的真实提交路径和字段名",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：首页包含登录表单的真实提交路径和字段名",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-01T07:22:16.405968+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261201_151918.json",
+      "evidence": [
+        {
+          "step": 8,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "b23e1ae051d34bea18b73065639ea9c32846a38ef87e47bc140fdba02d933c8f"
+        }
+      ]
+    }
+  ]
+}

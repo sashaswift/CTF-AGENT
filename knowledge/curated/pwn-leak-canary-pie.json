@@ -1,0 +1,34 @@
+{
+  "id": "pwn-leak-canary-pie",
+  "title": "Pwn：Canary / PIE 绕过（先泄漏再溢出）",
+  "category": "pwn-binary",
+  "tags": [
+    "pwn",
+    "canary",
+    "pie",
+    "地址随机化",
+    "泄漏",
+    "栈保护",
+    "溢出卖点"
+  ],
+  "triggers": [
+    "canary",
+    "pie",
+    "栈保护",
+    "地址随机化",
+    "leak.*canary",
+    "leak.*pie"
+  ],
+  "skill": "pwn-binary-basic",
+  "budget": 4,
+  "playbook": [
+    "`checksec` 看是否开 canary/PIE",
+    "canary：若有读入不截断的输入（如 read），先溢出覆盖到 canary 前一位泄漏 canary（最后 1 字节固定 \\x00）",
+    "PIE：泄漏一个已知函数地址（printf/puts@plt）或 __libc_start_main 地址，减偏移得基址",
+    "泄漏后在同一连接里溢出：canary 原样回填、返回地址用基址+偏移",
+    "先泄漏、后溢出分两步，保持连接不断"
+  ],
+  "lesson": "开 canary/PIE 时先泄漏 canary 和基址，再一次性构造溢出；泄漏与利用必须在同一连接内完成。",
+  "applicability": "授权 Pwn 题中栈溢出且开启 canary/PIE 的场景。",
+  "status": "curated"
+}

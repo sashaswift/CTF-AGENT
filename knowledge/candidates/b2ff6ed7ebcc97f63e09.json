@@ -1,0 +1,25 @@
+{
+  "id": "b2ff6ed7ebcc97f63e09",
+  "title": "运行复盘：flag 在 /var/www/html/flag.php，load_file 可读源码",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：flag 在 /var/www/html/flag.php，load_file 可读源码",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-24T11:23:18.578052+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261124_191539.json",
+      "evidence": [
+        {
+          "step": 40,
+          "action": "http_request",
+          "ok": true,
+          "status": 500,
+          "exit_code": 0,
+          "observation_sha256": "c87e23296bab4c087c2185983e89d63ad9b63e2314e67992070e735caf67cb1f"
+        }
+      ]
+    }
+  ]
+}

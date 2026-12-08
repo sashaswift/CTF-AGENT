@@ -1,0 +1,25 @@
+{
+  "id": "28ce3f8b4aa71477b8db",
+  "title": "运行复盘：使用双引号闭合并优化payload结构以绕过过滤规则",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：使用双引号闭合并优化payload结构以绕过过滤规则",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-02T10:11:19.159853+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261202_173313.json",
+      "evidence": [
+        {
+          "step": 19,
+          "action": "run_python",
+          "ok": false,
+          "status": null,
+          "exit_code": 124,
+          "observation_sha256": "34767732a03f2da4890f6613279aa582e0c0f4802f80d2e72e8197090981e7bb"
+        }
+      ]
+    }
+  ]
+}

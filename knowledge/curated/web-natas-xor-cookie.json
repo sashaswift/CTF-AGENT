@@ -1,0 +1,35 @@
+{
+  "id": "web-natas-xor-cookie",
+  "category": "web-auth",
+  "title": "Cookie 固定密钥 XOR：已知明文推密钥，改 showpassword 拿下一关口令",
+  "tags": [
+    "web",
+    "natas",
+    "cookie",
+    "xor",
+    "异或",
+    "set-cookie",
+    "showpassword",
+    "已知明文"
+  ],
+  "triggers": [
+    "cookies?\\s+(?:are\\s+)?protected\\s+with\\s+xor",
+    "xor_encrypt",
+    "base64_(?:en|de)code",
+    "setcookie",
+    "showpassword",
+    "set-cookie:\\s*data=",
+    "natas11"
+  ],
+  "skill": "auth-session",
+  "budget": 5,
+  "playbook": [
+    "取 Set-Cookie 的 data（urldecode→base64）；已知明文必须是 PHP json_encode 紧凑格式（无空格）：{\"showpassword\":\"no\",\"bgcolor\":\"#ffffff\"}",
+    "密文与明文逐字节 XOR 得密钥序列，取最短循环周期作 key（常见 4 字节；不要拿密文全长当 key），再加密 {\"showpassword\":\"yes\",\"bgcolor\":\"#ffffff\"}→base64",
+    "发送前先把伪造值解回，必须等于目标 JSON；若响应又把 data 重置为默认值，说明 key/明文格式错，改格式重试，不要换思路",
+    "背景：源码 xor_encrypt 是逐字节 XOR；setcookie 用同一密钥写回 data，所以密钥可从任意一次下发的 cookie 推出"
+  ],
+  "lesson": "Cookie 只做固定密钥 XOR 时，服务器会先下发一个已知明文的 cookie；用它异或出密钥后伪造任意字段（如 showpassword=yes）即可越权。",
+  "applicability": "授权 CTF/Natas 中页面提示 Cookie 使用 XOR 加密、或源码出现 xor_encrypt/setcookie。",
+  "status": "curated"
+}

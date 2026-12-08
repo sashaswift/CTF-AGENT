@@ -1,0 +1,29 @@
+{
+  "id": "web-natas24-strcmp-bypass",
+  "category": "web-auth",
+  "title": "Natas24：passwd[]=x 绕过 strcmp 返回 null",
+  "tags": [
+    "web",
+    "natas",
+    "strcmp",
+    "passwd",
+    "数组",
+    "PHP",
+    "bypass"
+  ],
+  "triggers": [
+    "natas24",
+    "strcmp",
+    "passwd"
+  ],
+  "skill": "auth-session",
+  "budget": 2,
+  "playbook": [
+    "源码：`if(!strcmp($passwd, $secret))` 才打印 natas25 口令；secret 被 `<censored>` 隐藏，不是 SQL",
+    "PHP 的 `strcmp(array, string)` 会返回 `null`，`!null` 为真：GET `/?passwd[]=x` 即可绕过",
+    "在**一个 run_python 脚本**里 GET `/?passwd[]=x`（Basic Auth + timeout），正则取 32 位口令；不要再用 SQL/union/sqlmap，也不要提交你 URL 编码过的 payload 当 flag"
+  ],
+  "lesson": "natas24 用 !strcmp 校验；传数组 passwd[]=x 使 strcmp 返回 null，!null 为真，直接拿到 natas25 口令。",
+  "applicability": "授权 CTF/Natas 中 !strcmp($passwd,$secret) 用数组参数绕过的题。",
+  "status": "curated"
+}

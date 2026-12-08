@@ -1,0 +1,36 @@
+{
+  "id": "misc-polyglot-appended-zip",
+  "category": "misc-forensics",
+  "title": "取证：文件是 polyglot（图片/文件末尾追加 zip/rar）→ 先提取追加压缩包",
+  "tags": [
+    "misc",
+    "polyglot",
+    "追加zip",
+    "PK签名",
+    "PNG+zip",
+    "文件尾",
+    "binwalk",
+    "dd提取",
+    "多段文件"
+  ],
+  "triggers": [
+    "polyglot",
+    "追加.*zip",
+    "PK\\s*签名",
+    "PNG.*zip",
+    "文件尾.*zip",
+    "多段文件",
+    "\\x50\\x4b"
+  ],
+  "skill": "misc-forensics-basic",
+  "budget": 4,
+  "playbook": [
+    "图片等文件除正常内容外，检查末尾是否有追加数据：`binwalk -A 文件`、`grep -a PK 文件`、看 `xxd 文件|tail` 是否出现 PK(504b) 签名",
+    "有 PK 签名 → `dd if=文件 of=out.zip bs=1 skip=<PK偏移>` 或直接 `zipinfo out.zip` 提取追加的 zip/rar",
+    "polyglot 常见于 PNG/图片 + zip 拼接：图片隐写工具看不到，但 PK 签名可 grep 到",
+    "提取后按普通 zip 处理（可能加密/嵌套）"
+  ],
+  "status": "curated",
+  "lesson": "看到图片类文件先 grep 末尾有无 PK 签名——polyglot 的追加 zip 用图片隐写找不到，只有检查文件边界/签名才能发现。",
+  "applicability": "授权 CTF 中对应题型时使用。"
+}

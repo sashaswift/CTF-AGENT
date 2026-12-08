@@ -1,0 +1,25 @@
+{
+  "id": "0c27c006bc5bc9ca48e7",
+  "title": "运行复盘：访问 /files/ 目录可能包含 users.txt 文件，其中存储了下一关的口令",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：访问 /files/ 目录可能包含 users.txt 文件，其中存储了下一关的口令",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-08T12:33:48.533653+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261208_203038.json",
+      "evidence": [
+        {
+          "step": 3,
+          "action": "http_request",
+          "ok": true,
+          "status": 401,
+          "exit_code": 0,
+          "observation_sha256": "7b14f8bd2491d74afcd99f081f710a30e7917a7562379846ab7951726605ad1d"
+        }
+      ]
+    }
+  ]
+}

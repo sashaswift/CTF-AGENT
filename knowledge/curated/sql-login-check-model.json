@@ -1,0 +1,25 @@
+{
+  "id": "sql-login-check-model",
+  "title": "SQL 注入：登录判定模型（SQL 侧 vs PHP 侧 md5）",
+  "category": "web-sql",
+  "tags": ["sql", "sqli", "登录", "md5", "判定", "Hack admin password", "$row"],
+  "triggers": [
+    "hack admin password",
+    "md5",
+    "\\$row\\b",
+    "登录判定",
+    "password=['\"].*['\"]"
+  ],
+  "skill": "sql-injection",
+  "budget": 8,
+  "playbook": [
+    "回显≠成功：能取到行但没有 flag，说明判定在 PHP 侧而不只是取到行",
+    "把库里哈希当密码提交：能命中行但不出 flag → SQL 是字符串比较，成功判定额外做 md5 比较",
+    "需要还原明文：先确认字典与工具，跑一次中等字典；未命中就按“爆破或切换”决策门换假设，不要死磕",
+    "PHP `===` 类型陷阱：union 伪造行把 id 写成字符串 '1' 再试",
+    "若 POST username 与行内 username 必须同时一致而无法满足，就转去还原真实口令，别继续伪造 union 行"
+  ],
+  "lesson": "“Hack admin password” 字面意思往往是还原口令而不是绕过。判定在 PHP 侧（md5 比较）时，union 伪造行无法同时满足两侧条件，必须还原明文。",
+  "applicability": "授权登录型 SQL 注入题；尤其题目标题/提示要求拿到某账号口令时优先使用。",
+  "status": "curated"
+}

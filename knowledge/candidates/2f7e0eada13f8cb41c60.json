@@ -1,0 +1,25 @@
+{
+  "id": "2f7e0eada13f8cb41c60",
+  "title": "运行复盘：修正 Python 脚本语法错误并重新生成 XOR 加密 payload",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：修正 Python 脚本语法错误并重新生成 XOR 加密 payload",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-02T03:29:59.982879+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261202_112103.json",
+      "evidence": [
+        {
+          "step": 20,
+          "action": "run_python",
+          "ok": false,
+          "status": null,
+          "exit_code": 1,
+          "observation_sha256": "2e2b106a3726003f6d1b232f7fcd35fe372c32a75c34fde9bca81175a345103e"
+        }
+      ]
+    }
+  ]
+}

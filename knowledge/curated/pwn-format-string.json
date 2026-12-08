@@ -1,0 +1,36 @@
+{
+  "id": "pwn-format-string",
+  "title": "Pwn：格式化字符串（泄漏地址、任意读写）",
+  "category": "pwn-binary",
+  "tags": [
+    "pwn",
+    "格式化字符串",
+    "%n",
+    "%x",
+    "%s",
+    "任意读写",
+    "泄漏",
+    "GOT 覆写"
+  ],
+  "triggers": [
+    "格式化字符串",
+    "format string",
+    "%n",
+    "%x.*%s",
+    "printf.*input",
+    "GOT.*覆写"
+  ],
+  "skill": "pwn-binary-basic",
+  "budget": 4,
+  "playbook": [
+    "确认存在：输入 `%p %p %p...` 看是否泄漏栈值",
+    "定位参数序号：`AAAA.%x.%x...` 找 AAAA(0x41414141) 在第几个参数",
+    "泄漏：`%<n>$p`/`%<n>$s` 泄漏栈/任意地址；找 libc/PIE/canary 地址",
+    "写：`%<n>$hn` 写 2 字节，覆写 GOT 项为 system/one_gadget",
+    "字节过多用分步（hn/高 2 字节与低 2 字节分开）",
+    "交互用 pwntools，注意一次输入长度与栈对齐"
+  ],
+  "lesson": "格式化字符串先定位参数序号泄漏，再 %hn 覆写 GOT 或返回地址；用栈值定位泄漏目标。",
+  "applicability": "授权 Pwn 题中 printf 直接格式化用户输入的格式化字符串场景。",
+  "status": "curated"
+}

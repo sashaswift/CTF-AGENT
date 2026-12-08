@@ -1,0 +1,25 @@
+{
+  "id": "622720ee2dd79c8c486c",
+  "title": "运行复盘：encodedSecret 的编码是 bin2hex(strrev(base64_encode(secret)))，提交逆推还原的 secret 后页面会显示 natas9 口令。",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：encodedSecret 的编码是 bin2hex(strrev(base64_encode(secret)))，提交逆推还原的 secret 后页面会显示 natas9 口令。",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-02T01:27:50.956007+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261202_092633.json",
+      "evidence": [
+        {
+          "step": 4,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "bbdb314bd76aaaad5f560111da8a90ee690294989c719f2c6b5892dd06b25f9e"
+        }
+      ]
+    }
+  ]
+}

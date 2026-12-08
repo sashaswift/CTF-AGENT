@@ -1,0 +1,25 @@
+{
+  "id": "defe39ae599c8923fcae",
+  "title": "运行复盘：check.php 把 Cookie 值拼进 SQL 单引号上下文，sleep(3) 会产生约 3 秒延迟",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：check.php 把 Cookie 值拼进 SQL 单引号上下文，sleep(3) 会产生约 3 秒延迟",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-24T12:17:44.641799+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261124_200759.json",
+      "evidence": [
+        {
+          "step": 40,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "d8ac788ae9b0da18b75ba3bc13e70ddf9bea4f9b7c6372c14bdc7c32e13614ce"
+        }
+      ]
+    }
+  ]
+}

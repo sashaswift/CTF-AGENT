@@ -1,0 +1,38 @@
+{
+  "id": "7b6b19dfd15939bffb3e",
+  "title": "运行复盘：Perl open($fh,\"|CMD\") 把 file 当命令管道，%00 截断可 RCE 读 natas30",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：Perl open($fh,\"|CMD\") 把 file 当命令管道，%00 截断可 RCE 读 natas30",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-06T14:28:48.688267+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261206_222840.json",
+      "evidence": [
+        {
+          "step": 2,
+          "action": "run_python",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "1aa8c4cc6e4dad5935cab9af41cfd39695a9e73b0743d9faa0d666723d5ed1a9"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261207_231911.json",
+      "evidence": [
+        {
+          "step": 2,
+          "action": "run_python",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "1aa8c4cc6e4dad5935cab9af41cfd39695a9e73b0743d9faa0d666723d5ed1a9"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "5adb477d0f08cf2890ad",
+  "title": "运行复盘：通过 UNION 伪造整行数据来绕过 PHP 层的校验",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：通过 UNION 伪造整行数据来绕过 PHP 层的校验",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-01T14:25:11.853638+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261201_220643.json",
+      "evidence": [
+        {
+          "step": 25,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "3dc8eaa7a2f01f1bd0b98f6b7738fc82f7267c959ea8164d4defbb09c3196484"
+        }
+      ]
+    }
+  ]
+}

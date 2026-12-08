@@ -1,0 +1,28 @@
+{
+  "id": "misc-forensics-file-chain",
+  "title": "取证题：按 file→strings→结构异常 的文件链推进，每步必须产出新文件",
+  "category": "misc",
+  "tags": ["misc", "取证", "隐写", "pcap", "zip", "png", "binwalk", "exiftool"],
+  "triggers": [
+    "\\bpcap\\b",
+    "隐写",
+    "stego",
+    "\\.png\\b",
+    "\\.jpg\\b",
+    "\\.zip\\b",
+    "binwalk",
+    "forensic"
+  ],
+  "skill": "misc-forensics-basic",
+  "budget": 6,
+  "playbook": [
+    "file_inspect 确认真实类型/大小/哈希，优先看扩展名与类型不一致",
+    "strings -n 6 过滤 flag|ctf|http|pass，再 exiftool 看元数据",
+    "binwalk 看嵌套结构并 -e 提取；图片再试 zsteg/steghide，压缩包看注释与伪加密",
+    "流量包用 tshark 导出对象并按流重组，不要只 strings",
+    "每步产物先 file 再决定下一步，形成链式推进"
+  ],
+  "lesson": "取证题的步数取决于是否形成“文件链”：每一步都要产出新的文件/字符串/对象，没有产出就立刻换下一步。常见顺序是 file → strings/exif → binwalk → 提取物再 file。把 strings 当成万能手段会漏掉按流重组的流量包和文件尾的 zip。",
+  "applicability": "授权靶场中的 misc/取证/隐写题；不覆盖内存取证与复杂磁盘镜像。",
+  "status": "curated"
+}

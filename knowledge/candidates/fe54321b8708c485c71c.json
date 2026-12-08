@@ -1,0 +1,25 @@
+{
+  "id": "fe54321b8708c485c71c",
+  "title": "运行复盘：注入空模式并追加文件路径可令 grep 输出密码文件内容",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：注入空模式并追加文件路径可令 grep 输出密码文件内容",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-02T01:32:43.284013+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261202_093145.json",
+      "evidence": [
+        {
+          "step": 2,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "4981ecbc9642cf2cf430a3019b4be2745a71112fa306fa161d57287e5861ac31"
+        }
+      ]
+    }
+  ]
+}

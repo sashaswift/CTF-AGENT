@@ -1,0 +1,25 @@
+{
+  "id": "537ef72a78d74614710d",
+  "title": "运行复盘：通过information_schema.tables枚举正确的表名以定位密码存储位置",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：通过information_schema.tables枚举正确的表名以定位密码存储位置",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-08T14:17:03.994824+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261208_220600.json",
+      "evidence": [
+        {
+          "step": 20,
+          "action": "run_python",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "555de8a95286d21afd7440c4ad385a1ad76e57b071248f0925ed951d9d87d684"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "4741e8defdb57ccdf717",
+  "title": "运行复盘：布尔盲注验证用户表是否存在admin用户",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：布尔盲注验证用户表是否存在admin用户",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-08T15:24:05.544830+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261208_231608.json",
+      "evidence": [
+        {
+          "step": 20,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "e40d5e888ea8acaed81bf648e083391c3fa2a5361839514a737b623fe6e0ae6a"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "web-file-inclusion-phpfilter",
+  "title": "文件包含：先用 php://filter 读源码，再决定是否需要 RCE",
+  "category": "web-file-inclusion",
+  "tags": ["web", "文件包含", "lfi", "php://filter", "include", "伪协议", "日志包含"],
+  "triggers": [
+    "file\\s*=\\s*",
+    "php://",
+    "\\binclude\\b",
+    "\\brequire\\b",
+    "lfi",
+    "文件包含"
+  ],
+  "skill": "file-inclusion",
+  "budget": 5,
+  "playbook": [
+    "确认参数是否直接拼接进 include：先放一个不存在的文件名，看报错里是否泄露绝对路径",
+    "用 php://filter/convert.base64-encode/resource=index.php 读源码（注意过滤器的别名/双写）",
+    "读 config.php / flag.php / common.php，定位 flag 位置或可控的 include 点",
+    "需要执行时：日志包含（access.log 写 PHP 代码）、session 文件包含、或 data:// 伪协议",
+    "/etc/passwd 只用于确认 LFI 成立，不要停在这里"
+  ],
+  "lesson": "文件包含题的第一目标通常是“读源码”而不是“立刻 RCE”：php://filter 能把源码 base64 出来，读一次就能知道 flag 在哪个文件、是否有过滤。伪协议被过滤时优先换编码变体（大小写、双写、再 encode 一层），而不是继续猜路径。",
+  "applicability": "授权靶场中的 LFI/RFI 题；php://filter 需要 allow_url_include 之外的常规配置即可。",
+  "status": "curated"
+}

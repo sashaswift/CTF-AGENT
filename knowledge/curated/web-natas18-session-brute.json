@@ -1,0 +1,31 @@
+{
+  "id": "web-natas18-session-brute",
+  "category": "web-auth",
+  "title": "Natas18 会话爆破：maxid=640，遍历 PHPSESSID 找 admin",
+  "tags": [
+    "web",
+    "natas",
+    "session",
+    "PHPSESSID",
+    "会话",
+    "爆破",
+    "admin"
+  ],
+  "triggers": [
+    "natas18",
+    "maxid",
+    "PHPSESSID",
+    "regular user"
+  ],
+  "skill": "auth-session",
+  "budget": 2,
+  "playbook": [
+    "源码：`$maxid = 640;`，`createID()` 返回 `rand(1,$maxid)`，`isValidAdminLogin()` 直接 `return 0`——SQL/登录注入没用，admin 标志在 PHP session 里",
+    "爆破 PHPSESSID：对 1..maxid 逐个带 `Cookie: PHPSESSID=<id>` GET `/index.php`（带 Basic Auth），命中响应含 `You are an admin` 的会话",
+    "在**一个 run_python 脚本**里循环 1..640（Session + timeout 300），打印命中 sid 和响应；正常约 640 次请求，几十秒",
+    "不要再用 SQL/union/sqlmap；登录表单只会给你普通用户会话"
+  ],
+  "lesson": "natas18 的登录校验被禁用，session id 由 rand(1,640) 生成；遍历 PHPSESSID 找 admin 会话，响应含 'You are an admin' 即为命中。",
+  "applicability": "授权 CTF/Natas 中 session id 可枚举、admin 标志存在服务端 session 的题。",
+  "status": "curated"
+}

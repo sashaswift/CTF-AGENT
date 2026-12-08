@@ -1,0 +1,25 @@
+{
+  "id": "3717738315bdfff0a939",
+  "title": "运行复盘：文件内容可能经过 base64 和 ROT13 双重编码，尝试解码后读取",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：文件内容可能经过 base64 和 ROT13 双重编码，尝试解码后读取",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-07T08:16:48.545221+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261207_160829.json",
+      "evidence": [
+        {
+          "step": 20,
+          "action": "run_python",
+          "ok": false,
+          "status": null,
+          "exit_code": 1,
+          "observation_sha256": "1b464d23054cda7708c4a2a4f40fb6ba01d4059b18890bec615172e8f38a84f0"
+        }
+      ]
+    }
+  ]
+}

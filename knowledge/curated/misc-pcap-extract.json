@@ -1,0 +1,35 @@
+{
+  "id": "misc-pcap-extract",
+  "title": "取证：流量包分析（HTTP 追踪流、提取文件、过滤）",
+  "category": "misc-forensics",
+  "tags": [
+    "misc",
+    "pcap",
+    "流量",
+    "tcpdump",
+    "wireshark",
+    "follow stream",
+    "http",
+    "提取文件"
+  ],
+  "triggers": [
+    "pcap",
+    "流量包",
+    "tcpdump",
+    "wireshark",
+    "follow stream",
+    "\\.pcap"
+  ],
+  "skill": "misc-forensics-basic",
+  "budget": 4,
+  "playbook": [
+    "`strings`/`tshark -r x.pcap` 看协议；`tshark -r x.pcap -Y http` 过滤 HTTP",
+    "HTTP：`follow tcp stream` 看请求响应正文，可能藏 flag/上传的文件/密钥",
+    "提取文件：`tshark -r x.pcap --export-objects http,outdir/`、`binwalk` 从流里抠文件",
+    "看 DNS/ICMP/TCP 是否有数据隐藏（长度/时序/txt 字段）",
+    "搜 flag 特征字符串、压缩包、base64"
+  ],
+  "lesson": "pcap 先看协议与 HTTP 追踪流提取文件/正文，再查隐藏通道。",
+  "applicability": "授权 CTF 取证题中的流量包场景。",
+  "status": "curated"
+}

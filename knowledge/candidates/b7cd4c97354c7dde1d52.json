@@ -1,0 +1,25 @@
+{
+  "id": "b7cd4c97354c7dde1d52",
+  "title": "运行复盘：easy 参数值含 'easy' 使 str_replace 后长度错位，多读字节吞掉 str2 前缀，使 getflag 串成为顶层对象触发 __destruct",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：easy 参数值含 'easy' 使 str_replace 后长度错位，多读字节吞掉 str2 前缀，使 getflag 串成为顶层对象触发 __destruct",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-18T04:17:18.876248+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261118_121150.json",
+      "evidence": [
+        {
+          "step": 40,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "2999fc4e9b3886fbe77ab57d4ce488bb2acb8cef874ff35ee0b995dc24596d15"
+        }
+      ]
+    }
+  ]
+}

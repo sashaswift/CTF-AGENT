@@ -1,0 +1,25 @@
+{
+  "id": "7346e649dc0f473ff144",
+  "title": "运行复盘：使用注释拆分的 SQL 注入载荷可以绕过黑名单过滤",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：使用注释拆分的 SQL 注入载荷可以绕过黑名单过滤",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-27T14:55:41.511956+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261127_224748.json",
+      "evidence": [
+        {
+          "step": 12,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "13ccf01facd0f96bcebc894831956ebc7b52736b361a7f93c3e58e1a32942cf9"
+        }
+      ]
+    }
+  ]
+}

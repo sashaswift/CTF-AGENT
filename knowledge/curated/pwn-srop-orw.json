@@ -1,0 +1,36 @@
+{
+  "id": "pwn-srop-orw",
+  "category": "pwn",
+  "title": "Pwn：SROP / ORW（sigreturn、read-open-write 无系统调用限制）",
+  "tags": [
+    "pwn",
+    "srop",
+    "sigreturn",
+    "orw",
+    "shellcode",
+    "open",
+    "read",
+    "write",
+    "seccomp"
+  ],
+  "triggers": [
+    "srop",
+    "sigreturn",
+    "orw",
+    "open.*read.*write",
+    "shellcode",
+    "seccomp.*open",
+    "read\\s+open\\s+write"
+  ],
+  "skill": "pwn-binary-basic",
+  "budget": 5,
+  "playbook": [
+    "无 seccomp/可写可执行 → 直接 32 位 `open('/flag')+read+write` shellcode 或用 pwntools `shellcraft.open('flag')`",
+    "有 seccomp 只放行 open/read/write → 构造 ORW shellcode（open /flag → read → write stdout）",
+    "无 ROP gadget 且能 ret 到 sigreturn → SROP：伪造 sigreturn frame 调 syscall",
+    "用 pwntools：`SigreturnFrame`、`shellcraft` 省去手写"
+  ],
+  "status": "curated",
+  "lesson": "Pwn 题先看 seccomp：无限制直接 shellcode；只放行 open/read/write 用 ORW；无法构造常规 ROP 时考虑 SROP。",
+  "applicability": "授权 CTF 中对应题型时使用。"
+}

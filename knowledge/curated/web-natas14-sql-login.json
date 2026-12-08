@@ -1,0 +1,39 @@
+{
+  "id": "web-natas14-sql-login",
+  "category": "web-sql",
+  "title": "Natas14 登录 SQL 注入：双引号直拼，用 \" OR 1=1 # + debug 直接拿下一关口令",
+  "tags": [
+    "web",
+    "natas",
+    "sql",
+    "sqli",
+    "登录",
+    "mysqli",
+    "双引号",
+    "debug"
+  ],
+  "triggers": [
+    "natas14",
+    "array_key_exists\\s*\\(\\s*[\"']username",
+    "mysqli_connect",
+    "mysqli_query",
+    "mysqli_num_rows",
+    "select\\s+\\*\\s+from\\s+users\\s+where\\s+username",
+    "executing query",
+    "successful login! the password for natas",
+    "password",
+    "登录",
+    "口令"
+  ],
+  "skill": "sql-injection",
+  "budget": 3,
+  "playbook": [
+    "源码是 username=\"...\" and password=\"...\" 双引号直拼、无过滤器：POST username=\" OR 1=1 #&password=x，并在 URL 加 ?debug=1 回显 Executing query",
+    "用 curl --data-urlencode 或 http_request POST 发送；不要用单引号（本关是双引号），也不要在没有过滤器证据时插 /**/（admin\"/**/ or 1=1# 会让 mysqli_query 返回 false，出现 1071 warning）",
+    "成功页直接输出 The password for natas15 is <口令>；若看到 1071/mysqli 报错，先看 debug 回显的完整 query 再按引号上下文修正，不要退回单引号",
+    "不要尝试 secret.inc / XOR cookie / 用题目给的 password 登录这个表单；这一关只有 SQL 登录"
+  ],
+  "lesson": "natas14 用双引号拼接 username/password；username=\" OR 1=1 # 即可恒真登录，?debug=1 会回显完整 query，成功页直接给 natas15 口令。",
+  "applicability": "授权 CTF/Natas 中登录表单源码出现 mysqli_connect 与 username/password 双引号拼接时使用。",
+  "status": "curated"
+}

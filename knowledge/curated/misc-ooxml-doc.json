@@ -1,0 +1,37 @@
+{
+  "id": "misc-ooxml-doc",
+  "category": "misc-forensics",
+  "title": "取证：Office 文档隐藏内容（docx/pptx/xlsx）",
+  "tags": [
+    "misc",
+    "docx",
+    "pptx",
+    "xlsx",
+    "ooxml",
+    "office",
+    "宏",
+    "media",
+    "隐藏"
+  ],
+  "triggers": [
+    "\\.docx",
+    "\\.pptx",
+    "\\.xlsx",
+    "\\.doc",
+    "ooxml",
+    "office",
+    "word/document",
+    "xl/",
+    "ppt/"
+  ],
+  "skill": "misc-forensics-basic",
+  "budget": 4,
+  "playbook": [
+    "docx/pptx/xlsx 是 zip：`unzip -l` 看结构，重点 `word/document.xml`、`media/`、`xl/sharedStrings.xml`、`ppt/slides/*.xml`",
+    "隐藏文本/图片在 media/ 或 xml 注释里；宏在 `word/vbaProject.bin`（可 olevba 提取）",
+    "改动 `[Content_Types].xml` 或取消隐藏属性可能隐藏 flag"
+  ],
+  "status": "curated",
+  "lesson": "Office 文档先当 zip 解：正文 xml + media 图 + 宏，分别找隐藏 flag。",
+  "applicability": "授权 CTF 中对应题型时使用。"
+}

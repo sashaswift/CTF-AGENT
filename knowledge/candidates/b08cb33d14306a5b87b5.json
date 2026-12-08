@@ -1,0 +1,25 @@
+{
+  "id": "b08cb33d14306a5b87b5",
+  "title": "运行复盘：登录判定比较 $_POST['username']==$row['username']，让伪造行 username 等于提交的注入串本身即可匹配",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：登录判定比较 $_POST['username']==$row['username']，让伪造行 username 等于提交的注入串本身即可匹配",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-18T02:05:56.013372+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261118_095153_resume_20261118_100347.json",
+      "evidence": [
+        {
+          "step": 50,
+          "action": "http_request",
+          "ok": true,
+          "status": 500,
+          "exit_code": 0,
+          "observation_sha256": "0a13043c7e1c4eb69c8faaab0c77a0ed6390655499957938e1d07682d63d70fc"
+        }
+      ]
+    }
+  ]
+}

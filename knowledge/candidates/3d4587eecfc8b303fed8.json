@@ -1,0 +1,25 @@
+{
+  "id": "3d4587eecfc8b303fed8",
+  "title": "运行复盘：给出的 AGkE8... 口令是 natas11 的密码，用于访问 natas12；因此 natas11 能返回 200，natas12 才返回 401。",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：给出的 AGkE8... 口令是 natas11 的密码，用于访问 natas12；因此 natas11 能返回 200，natas12 才返回 401。",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-02T03:31:09.456844+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261202_112756.json",
+      "evidence": [
+        {
+          "step": 3,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "94e9da7b041fd948e2aea007f21652e4933479c24595a964d89e705a2ff1ce75"
+        }
+      ]
+    }
+  ]
+}

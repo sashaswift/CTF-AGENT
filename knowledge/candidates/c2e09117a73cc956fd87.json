@@ -1,0 +1,25 @@
+{
+  "id": "c2e09117a73cc956fd87",
+  "title": "运行复盘：通过查询版本信息和secure_file_priv路径确认是否能读取flag文件",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：通过查询版本信息和secure_file_priv路径确认是否能读取flag文件",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-28T13:12:50.297294+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261128_205443.json",
+      "evidence": [
+        {
+          "step": 26,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "fc1fee17983e9b32a3990e2dcbe3a7b6cf7eddc3fab6068a9d40a5456beb41f5"
+        }
+      ]
+    }
+  ]
+}

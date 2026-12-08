@@ -1,0 +1,37 @@
+{
+  "id": "misc-stego-image",
+  "title": "取证：图片隐写（LSB、zsteg、binwalk、文件拼接）",
+  "category": "misc-forensics",
+  "tags": [
+    "misc",
+    "图片",
+    "隐写",
+    "lsb",
+    "zsteg",
+    "binwalk",
+    "png",
+    "jpg",
+    "文件拼接"
+  ],
+  "triggers": [
+    "隐写",
+    "stegano",
+    "lsb",
+    "zsteg",
+    "png",
+    "jpg.*隐写",
+    "binwalk"
+  ],
+  "skill": "misc-forensics-basic",
+  "budget": 4,
+  "playbook": [
+    "`binwalk <img>` 看是否尾部拼接文件/zip/elf；`foremost`/`binwalk -e` 提取",
+    "LSB：`zsteg`（png/bmp）扫各 bit plane；`steghide`（jpg）试空密码/常见密码",
+    "`strings` 找隐藏文本/注释/附加信息；`exiftool` 看元数据",
+    "查看尺寸/通道：`python PIL` 检查是否有多余 channel 或异尺寸",
+    "二维码/条形码拼接：把碎块按顺序拼再扫"
+  ],
+  "lesson": "图片隐写先 binwalk 找拼接、strings/exif 找文本、再 LSB/zsteg/steghide 扫像素。",
+  "applicability": "授权 CTF 取证题中的图片隐写场景。",
+  "status": "curated"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "d9f77d8c8d9248bd1bca",
+  "title": "运行复盘：修改隐藏 filename 为 shell.php 会使服务器把上传内容存储为 upload/随机.php，并以 PHP 执行，输出 /etc/natas_webpass/nata",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：修改隐藏 filename 为 shell.php 会使服务器把上传内容存储为 upload/随机.php，并以 PHP 执行，输出 /etc/natas_webpass/natas13 内容。",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-02T03:41:30.878692+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261202_114107.json",
+      "evidence": [
+        {
+          "step": 3,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "ab36691d4e4f076c8df8c9da7f1439272d8da1a18e98e8747d5eb1bdc55da87d"
+        }
+      ]
+    }
+  ]
+}

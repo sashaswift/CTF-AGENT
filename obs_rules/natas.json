@@ -1,0 +1,45 @@
+{
+  "namespace": "natas",
+  "rules": [
+    {
+      "id": "cookie-xor",
+      "pattern": "cookies?\\s+(?:are\\s+)?protected\\s+with\\s+xor|xor_encrypt\\s*\\(|setcookie\\s*\\(\\s*[\"']data",
+      "hint": "Cookie 是 base64(JSON XOR 循环密钥)：取 Set-Cookie data→urldecode→base64；已知明文必须是 PHP json_encode 紧凑格式（无空格）{\"showpassword\":\"no\",\"bgcolor\":\"#ffffff\"}；异或后取最短周期作 key（常见 4 字节，不要用密文全长）；加密 {\"showpassword\":\"yes\",...} 后 base64。发送前先解回验证；若 data 被重置为默认值=密钥/格式错，不是思路错。"
+    },
+    {
+      "id": "dir-listing",
+      "pattern": "Index of /\\S+|Directory listing|<a href=\"[^\"]+\">[^<]+</a>",
+      "hint": "观察显示目录列表，逐个 fetch 列出的文件（尤其 users.txt / 口令文件）"
+    },
+    {
+      "id": "robots-disallow",
+      "pattern": "Disallow:\\s*(/\\S+)",
+      "hint": "robots.txt 的 Disallow 路径是隐藏目录，访问它找 users.txt / 口令"
+    },
+    {
+      "id": "referer-source",
+      "pattern": "come( only)? from\\s+\"?([^\"]+)\"?|authorized users should come",
+      "hint": "来源/Referer 校验：设 Referer 头为该地址重发"
+    },
+    {
+      "id": "cookie-login",
+      "pattern": "not logged in|logged in",
+      "hint": "登录态由 Cookie 决定：设 Cookie: loggedin=1 试越权"
+    },
+    {
+      "id": "source-secret-include",
+      "pattern": "include\\s+[\"']?([\\w/]+\\.inc)|secret\\.inc",
+      "hint": "源码 include 了 secret 文件，fetch 它取 secret 再提交"
+    },
+    {
+      "id": "source-secret-decode",
+      "pattern": "encodedSecret|hex2bin|strrev|base64_decode|bin2hex",
+      "hint": "源码编码了 secret，按 encodeSecret 逆推（hex/base64/strrev）解码后提交"
+    },
+    {
+      "id": "password-file",
+      "pattern": "natas_webpass|password for natas",
+      "hint": "存在密码文件/口令线索：用路径穿越/命令注入读密码文件拿下一关口令"
+    }
+  ]
+}

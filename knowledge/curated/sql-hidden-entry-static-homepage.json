@@ -1,0 +1,27 @@
+{
+  "id": "sql-hidden-entry-static-homepage",
+  "title": "SQL 注入：首页是静态介绍页，真实入口藏在 form action 里",
+  "category": "web-sql",
+  "tags": ["sql", "sqli", "登录", "check.php", "login.php", "form action", "静态首页", "入口", "端点"],
+  "triggers": [
+    "form action",
+    "静态首页",
+    "静态页",
+    "check.php",
+    "入口不对",
+    "首页.*无差异",
+    "首页.*不变"
+  ],
+  "skill": "sql-injection",
+  "budget": 4,
+  "playbook": [
+    "首页正文对任何 payload 都完全一样（同一状态码/长度/摘要）→ 这是静态介绍页，不是注入点",
+    "用 run_command/curl 抓首页完整 HTML，读 `<form action=\"...\">` 和字段名，注意 method 是 GET 还是 POST",
+    "把真实请求打到 form action 指向的端点（常见 check.php / login.php / admin.php / do.php）",
+    "form action 缺省时就逐个探测常见登录端点，并在真实端点上做阳性对照（明显错误 vs 明显正确）",
+    "不要在静态首页上对 ?id= / username= 反复盲注"
+  ],
+  "lesson": "登录题的首页常是静态介绍页，真正的查询在 <form action> 指向的端点。首页正文对所有输入恒定 = 打错了端点。先读 HTML 的 action，再对真实端点做注入，否则全部是空转。",
+  "applicability": "授权 SQL 注入题中，根路径返回恒定页面、表单动作指向其它端点的情况。",
+  "status": "curated"
+}

@@ -1,0 +1,38 @@
+{
+  "id": "f7b8b403748f164c5f7e",
+  "title": "运行复盘：natas22 的 ?revelio 在 302 后仍输出 body，直接读即可",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：natas22 的 ?revelio 在 302 后仍输出 body，直接读即可",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-06T07:46:15.942364+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261206_154606.json",
+      "evidence": [
+        {
+          "step": 2,
+          "action": "run_python",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "7da761a0a1e6aa5bee63bc46766c202f0e9088cdb8e25e81a94b7c12f09fbec8"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261207_224209.json",
+      "evidence": [
+        {
+          "step": 2,
+          "action": "run_python",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "7da761a0a1e6aa5bee63bc46766c202f0e9088cdb8e25e81a94b7c12f09fbec8"
+        }
+      ]
+    }
+  ]
+}

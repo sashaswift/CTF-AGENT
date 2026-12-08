@@ -1,0 +1,30 @@
+{
+  "id": "web-natas22-revelio",
+  "category": "web-auth",
+  "title": "Natas22：index.php?revelio 在 302 后仍输出下一关口令",
+  "tags": [
+    "web",
+    "natas",
+    "revelio",
+    "302",
+    "redirect",
+    "Location",
+    "admin"
+  ],
+  "triggers": [
+    "natas22",
+    "revelio",
+    "only admins can reveal"
+  ],
+  "skill": "auth-session",
+  "budget": 2,
+  "playbook": [
+    "源码：`if(array_key_exists(\"revelio\",$_GET)){ if(!admin) header(\"Location: /\") ; }`，但 `header()` **没有 exit**，代码继续执行并打印 `?revelio` 的 natas23 口令",
+    "直接请求 `/index.php?revelio`，**不要跟随 302**（requests 用 `allow_redirects=False`，curl 用 `-i`/不加 `-L`），读 302 的 body 就能拿到口令",
+    "在**一个 run_python 脚本**里 GET `index.php?revelio`（allow_redirects=False），正则取 32 位口令并打印；Basic Auth + timeout",
+    "不要去找 session 提权或 SQL；重定向 body 就是答案"
+  ],
+  "lesson": "natas22 的 header(\"Location:/\") 没有 exit，?revelio 的 body 仍返回 natas23 口令；不跟随 302 直接读响应体即可。",
+  "applicability": "授权 CTF/Natas 中 header(Location) 后未 exit、参数仍输出敏感数据的题。",
+  "status": "curated"
+}

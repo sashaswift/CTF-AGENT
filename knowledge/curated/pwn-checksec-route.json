@@ -1,0 +1,26 @@
+{
+  "id": "pwn-checksec-route",
+  "title": "Pwn：先 checksec 定保护，再按保护选一条利用路线",
+  "category": "pwn",
+  "tags": ["pwn", "checksec", "ret2text", "ret2libc", "canary", "pie", "rop"],
+  "triggers": [
+    "checksec",
+    "elf\\s*64-bit",
+    "ret2",
+    "\\bcanary\\b",
+    "\\bpie\\b",
+    "栈溢出"
+  ],
+  "skill": "pwn-binary-basic",
+  "budget": 6,
+  "playbook": [
+    "file_inspect + checksec 记录 Arch/NX/PIE/Canary/RELRO",
+    "strings 找 /bin/sh、system、后门函数，objdump 找危险读函数与缓冲区长度",
+    "按保护选路线：无 Canary 无 PIE → ret2text；无 Canary 有 NX → ret2plt+ret2libc；有 Canary 先泄露",
+    "用 pwntools cyclic 精确定位偏移，构造 ROP 先在本地打通",
+    "远程失败先核对 libc 版本与栈对齐（16 字节）"
+  ],
+  "lesson": "Pwn 的步数浪费主要来自跳过 checksec：PIE/Canary 会让手算偏移全部失效。固定顺序是 checksec → 找危险函数与后门 → 选一条路线（ret2text/ret2libc/泄露 canary）→ 本地打通 → 远程。偏移必须用 cyclic 得到。",
+  "applicability": "授权靶场中的栈溢出类 Pwn；不覆盖堆利用与内核题。",
+  "status": "curated"
+}

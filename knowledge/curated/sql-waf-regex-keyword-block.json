@@ -1,0 +1,27 @@
+{
+  "id": "sql-waf-regex-keyword-block",
+  "title": "SQL 注入：WAF 是正则/子串拦截而非替换为空（双写无效）",
+  "category": "web-sql",
+  "tags": ["sql", "sqli", "waf", "正则", "拦截", "双写无效", "union", "select", "注释拆分", "hex"],
+  "triggers": [
+    "拦截页",
+    "正则拦截",
+    "双写.*无效",
+    "union.*select.*拦",
+    "拦.*union",
+    "blocked keyword",
+    "regex.*blacklist"
+  ],
+  "skill": "sql-injection",
+  "budget": 4,
+  "playbook": [
+    "先确认 WAF 粒度：单引号是否触发独立拦截页（引号不拦、只拦关键字）；双写能否复原（双写无效 ⇒ 不是替换为空）",
+    "关键字被正则/子串拦截时，用内联注释拆解：`uni/**/on sel/**/ect`（MySQL 把 `/**/` 当空格）",
+    "报错函数名同样被拦时换用未拦的报错函数（见 sql-error-injection-fallbacks）",
+    "字符串/路径用 0x hex 避开含被拦关键字的写法",
+    "先发一个只含单个关键字的 payload 观察拦截页，确认黑名单粒度，再逐项绕过；一次只改一个维度"
+  ],
+  "lesson": "若 WAF 是正则/子串拦截（union/select/extractvalue 直接返回独立拦截页），双写 ununionion 无效。改用注释拆分（uni/**/on sel/**/ect）、hex 字符串，以及换用未被拦的报错函数。先发一个最小 payload 确认黑名单粒度，别盲试一堆。",
+  "applicability": "授权 SQL 注入题中，关键字触发独立拦截页、替换为空的双写无效的场景。",
+  "status": "curated"
+}

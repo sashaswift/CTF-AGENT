@@ -1,0 +1,25 @@
+{
+  "id": "80f8128972736f5f99da",
+  "title": "运行复盘：updatexml 若不在黑名单，会返回含 ~版本号 的 SQL 错误页；若仍在黑名单则回复 555 拦截页，从而定位黑名单范围。",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：updatexml 若不在黑名单，会返回含 ~版本号 的 SQL 错误页；若仍在黑名单则回复 555 拦截页，从而定位黑名单范围。",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-24T12:48:19.503838+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261124_203746.json",
+      "evidence": [
+        {
+          "step": 12,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "c338a9e8e6fea00c2ddef5ed372552d8a167b354bb75eb504dc544af0affd697"
+        }
+      ]
+    }
+  ]
+}

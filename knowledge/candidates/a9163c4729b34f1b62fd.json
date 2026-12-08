@@ -1,0 +1,25 @@
+{
+  "id": "a9163c4729b34f1b62fd",
+  "title": "运行复盘：通过双写绕过黑名单过滤，验证 SQL 注入是否有效",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：通过双写绕过黑名单过滤，验证 SQL 注入是否有效",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-06T14:36:19.175440+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261206_223049.json",
+      "evidence": [
+        {
+          "step": 19,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "519667e1215b55342eed37d2f614971912d835504f8e6fe3328f772b58970985"
+        }
+      ]
+    }
+  ]
+}

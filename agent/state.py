@@ -17,6 +17,9 @@ class HistoryItem(TypedDict, total=False):
     action_input: Dict[str, Any]
     observation: Optional[str]
     raw_response: str
+    experiment: Dict[str, Any]
+    response_metadata: Dict[str, Any]
+    tool_result: Dict[str, Any]
 
 
 class AgentState(TypedDict, total=False):
@@ -31,3 +34,13 @@ class AgentState(TypedDict, total=False):
     flag_candidates: List[str]
     checkpoint_file: str
     error: Optional[str]
+    decision_attempts: List[Dict[str, Any]]
+    knowledge_records: List[Dict[str, Any]]
+    loaded_skills: Dict[str, str]
+    facts: Dict[str, Any]
+    # 跨运行历史（上一次/前几次同靶场运行的尝试），必须在 State 里声明，
+    # 否则 LangGraph 不会把它当作 channel 传递，checkpoint 里也存不下来。
+    prior: Dict[str, Any]
+    # 题型路由与知识库起手式（每步由代码重算）
+    route: Dict[str, Any]
+    playbook: Dict[str, Any]

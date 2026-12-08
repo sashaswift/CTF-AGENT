@@ -1,0 +1,25 @@
+{
+  "id": "497cef47078090424b4d",
+  "title": "运行复盘：双引号闭合 + # 注释使 WHERE 恒真，mysqli_num_rows>0 进入 Successful login! 分支；若题目在该分支输出下一关口令则直接得到 flag",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：双引号闭合 + # 注释使 WHERE 恒真，mysqli_num_rows>0 进入 Successful login! 分支；若题目在该分支输出下一关口令则直接得到 flag",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-02T08:36:55.090511+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261202_163548.json",
+      "evidence": [
+        {
+          "step": 3,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "3b845994913b5448029886d61c200f776c9eacaa2f2e7388ec281374ad892a3d"
+        }
+      ]
+    }
+  ]
+}

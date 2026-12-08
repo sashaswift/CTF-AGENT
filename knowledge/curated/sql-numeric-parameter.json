@@ -1,0 +1,22 @@
+{
+  "id": "sql-numeric-parameter",
+  "title": "SQL 注入：数字型参数（无需引号闭合）",
+  "category": "web-sql",
+  "tags": ["sql", "sqli", "数字型", "id=", "where id", "int"],
+  "triggers": [
+    "\\?id\\s*=",
+    "where\\s+id\\s*=",
+    "数字型",
+    "\\bid\\s*=\\s*\\d+"
+  ],
+  "skill": "sql-injection",
+  "budget": 3,
+  "playbook": [
+    "数字参数不加引号：`1 and 1=1#` 与 `1 and 1=2#` 做真/假对照",
+    "判定成立后可直接 union：`1 union select 1,2,3#`（无需闭合引号）",
+    "数字型上下文里别再加引号，加了反而报错"
+  ],
+  "lesson": "数字型参数没有引号闭合问题，直接用 and/union 即可；真假对照是确认注入的最快手段。",
+  "applicability": "授权 SQL 注入题中，参数为整数（如 ?id=）或明显数字型字段时使用。",
+  "status": "curated"
+}

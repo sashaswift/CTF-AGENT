@@ -1,0 +1,23 @@
+{
+  "id": "sql-error-oracle",
+  "title": "SQL 注入：报错注入（500/基线/回显三种判据）",
+  "category": "web-sql",
+  "tags": ["sql", "sqli", "报错注入", "extractvalue", "updatexml", "error based", "500"],
+  "triggers": [
+    "extractvalue",
+    "updatexml",
+    "报错注入",
+    "error\\s*based"
+  ],
+  "skill": "sql-injection",
+  "budget": 4,
+  "playbook": [
+    "同一入口把三种响应分开：500=SQL 错误、基线长度=0行、变长=回显",
+    "用 `and extractvalue(1,concat(0x7e,(select ...)))-- -` 在错误信息里带回显数据",
+    "报错被抑制（空 500 正文）时改用布尔或时间盲注",
+    "500 与失败页要区分：500 是有 SQL 错误，基线长度只是 0 行，不能当“没注入”"
+  ],
+  "lesson": "报错注入依赖错误信息回显到页面。若报错正文为空，说明错误被抑制，就要退到布尔/时间盲注。500 与“0 行”是两种不同响应，别混淆。",
+  "applicability": "授权 SQL 注入题中，错误信息（500 或回显）能区分且可能带出数据的注入点。",
+  "status": "curated"
+}

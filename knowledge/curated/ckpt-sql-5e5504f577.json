@@ -1,0 +1,28 @@
+{
+  "id": "ckpt-sql-5e5504f577",
+  "category": "web-sql",
+  "title": "[checkpoint] SQL UNION 注入：枚举列数 -> information_schema 枚举表/列 -> dump 拿 flag",
+  "tags": [
+    "checkpoint",
+    "web",
+    "sql-injection"
+  ],
+  "triggers": [
+    "(?i)union\\ select",
+    "(?i)information_schema",
+    "(?i)login"
+  ],
+  "skill": "sql-injection",
+  "budget": 2,
+  "playbook": [
+    "先做最小侦察：抓首页/完整源码，确定真实入口端点与字段（观察 form action、input name），再对端点做基线对比（失败页状态/长度）",
+    "若首页正文在观察里被截断看不到表单/端点：用 run_command curl 把 HTML 存到 /tmp 再分段读取（file_inspect），或从 View source 链接定位真实端点（如 check.php）；不要反复重发同一 GET 首页",
+    "先用不同列数的 `union select 常量...` 探测列数与回显位（报错/成功页区分）",
+    "用 `information_schema.tables` / `.columns` 枚举表名/列名，再 union 回显 dump 数据",
+    "在回显里找 flag；口令哈希可先确认格式（Raw-MD5 等）再破解",
+    "在**一个 run_python 脚本**里串起注入/利用/dump 并打印 flag；不要在首页/无关目录上耗步数"
+  ],
+  "lesson": "从成功的 checkpoint 提炼的“题型手法”：SQL UNION 注入：枚举列数 -> information_schema 枚举表/列 -> dump 拿 flag；同类题目可直接参考。",
+  "applicability": "由已成功 checkpoint 自动提炼，仅记录该题型的一般解法（不含具体靶机/flag）。",
+  "status": "curated"
+}

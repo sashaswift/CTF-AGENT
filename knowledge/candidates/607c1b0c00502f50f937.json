@@ -1,0 +1,25 @@
+{
+  "id": "607c1b0c00502f50f937",
+  "title": "运行复盘：可能存在其他未检查的文件或目录",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：可能存在其他未检查的文件或目录",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-28T14:31:41.550463+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261128_222812.json",
+      "evidence": [
+        {
+          "step": 8,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "18b64b395d50c3e1131cd9b739b78fbb96637203a84dd945779e60e2baea3d33"
+        }
+      ]
+    }
+  ]
+}

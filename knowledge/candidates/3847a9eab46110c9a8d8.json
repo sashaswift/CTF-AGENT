@@ -1,0 +1,25 @@
+{
+  "id": "3847a9eab46110c9a8d8",
+  "title": "运行复盘：GIF89a 魔数可通过 exif_imagetype，filename=.php 保存为可执行 php",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：GIF89a 魔数可通过 exif_imagetype，filename=.php 保存为可执行 php",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-07T14:07:39.011908+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261207_220731.json",
+      "evidence": [
+        {
+          "step": 2,
+          "action": "run_python",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "5e34cf97ad7e415c437aa2d449101d9e6c3a6a9a606c23bd18592078d0f4052b"
+        }
+      ]
+    }
+  ]
+}

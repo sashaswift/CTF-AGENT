@@ -1,0 +1,25 @@
+{
+  "id": "756ed0de12a960122d6b",
+  "title": "运行复盘：源码文件可能包含敏感信息或提示",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：源码文件可能包含敏感信息或提示",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-06T12:03:24.557442+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261206_195711.json",
+      "evidence": [
+        {
+          "step": 20,
+          "action": "http_request",
+          "ok": true,
+          "status": 404,
+          "exit_code": 0,
+          "observation_sha256": "3512327299bea2fd64eb001df60a6e79df967b2c858da1186a96a33ec91c8355"
+        }
+      ]
+    }
+  ]
+}

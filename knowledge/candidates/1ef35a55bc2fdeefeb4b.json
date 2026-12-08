@@ -1,0 +1,25 @@
+{
+  "id": "1ef35a55bc2fdeefeb4b",
+  "title": "运行复盘：使用不同的文件名phar_exploit.phar和内容evil.txt触发反序列化漏洞",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：使用不同的文件名phar_exploit.phar和内容evil.txt触发反序列化漏洞",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-07T08:47:53.675344+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261207_164059.json",
+      "evidence": [
+        {
+          "step": 20,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "16545f015c5fa276056b385c5d9837c8bf293d9ba9f9c6d910344301b2d409aa"
+        }
+      ]
+    }
+  ]
+}

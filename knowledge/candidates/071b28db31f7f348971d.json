@@ -1,0 +1,25 @@
+{
+  "id": "071b28db31f7f348971d",
+  "title": "运行复盘：生成不包含黑名单关键词的等价 SQL 载荷可绕过过滤器",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：生成不包含黑名单关键词的等价 SQL 载荷可绕过过滤器",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-25T02:10:39.348760+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261125_093924.json",
+      "evidence": [
+        {
+          "step": 40,
+          "action": "bypass_lab",
+          "ok": true,
+          "status": null,
+          "exit_code": null,
+          "observation_sha256": "44a989df4c94636ecb070ad5341deff1b8ad5568a9e45db8ae414208bf5e34a1"
+        }
+      ]
+    }
+  ]
+}

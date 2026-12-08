@@ -1,0 +1,25 @@
+{
+  "id": "d4ac052f41c5ee25ae23",
+  "title": "运行复盘：使用 bypass_lab 工具生成绕过黑名单的 payload",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：使用 bypass_lab 工具生成绕过黑名单的 payload",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-28T09:20:33.931871+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261128_170759.json",
+      "evidence": [
+        {
+          "step": 29,
+          "action": "bypass_lab",
+          "ok": true,
+          "status": null,
+          "exit_code": null,
+          "observation_sha256": "22d3c1cae2eaaf82166ca1a0b659a18fe2fa313620556b1dc483b0cdaf0dbca8"
+        }
+      ]
+    }
+  ]
+}

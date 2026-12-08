@@ -1,0 +1,33 @@
+{
+  "id": "web-natas16-command-injection",
+  "category": "web-command-injection",
+  "title": "Natas16 命令注入：过滤 ; | & ` ' \" 时用 $()+换行 if 做布尔 oracle",
+  "tags": [
+    "web",
+    "natas",
+    "command injection",
+    "命令注入",
+    "passthru",
+    "grep",
+    "$()",
+    "换行"
+  ],
+  "triggers": [
+    "natas16",
+    "passthru",
+    "dictionary\\.txt",
+    "name=[\"']?needle",
+    "filter even more"
+  ],
+  "skill": "command-template-injection",
+  "budget": 2,
+  "playbook": [
+    "源码：needle 进入 `passthru(\"grep -i \\\"$key\\\" dictionary.txt\")`；过滤 `preg_match('/[;|&`\\'\" ]/', $key)`，只挡 ; | & 反引号 单双引号，`$` `(` `)` 空格和换行都可用",
+    "先确认命令执行：`$(printf .)` 会让 grep 的 pattern 变成 `.`、输出整本字典；`$(sleep 2)` 看响应延迟；不要再用 SQL/union/sqlmap",
+    "提取口令：`$()` 内用**换行**分隔 if/then/else，payload 形如 `$(if grep -q ^<prefix>[A-M] /etc/natas_webpass/natas17` + 换行 + `then printf African` + 换行 + `else printf ZZZZZZ` + 换行 + `fi)`；响应含 African 即为真，按 A-Z/a-z/0-9 二分 32 位",
+    "在**一个 run_python 脚本**里跑完 32 位（Session + timeout 300，每字符 print flush）；目标文件是当前关卡+1，不要用引号/分号/管道"
+  ],
+  "lesson": "natas16 的过滤只挡 ; | & 反引号和引号；$() 里可以用换行分隔命令，配合 if/then/else 和 grep -q 构造布尔 oracle，再用二分逐位取 32 位口令。",
+  "applicability": "授权 CTF/Natas 中命令注入被过滤 ;|&`'\"、但 $() 和换行可用时。",
+  "status": "curated"
+}

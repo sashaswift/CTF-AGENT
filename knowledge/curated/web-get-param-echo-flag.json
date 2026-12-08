@@ -1,0 +1,21 @@
+{
+  "id": "web-get-param-echo-flag",
+  "title": "源码/注释暴露 GET 参数回显：直接发 ?参数=比较值 拿 flag",
+  "category": "web-sql",
+  "tags": ["web", "get", "参数", "$_GET", "echo", "回显", "注释", "cat"],
+  "triggers": [
+    "\\$_GET\\[['\"][a-zA-Z_]+['\"]\\]",
+    "if\\s*\\(\\s*\\$[a-zA-Z_]+\\s*==\\s*['\"][^'\"]+['\"]\\s*\\)",
+    "\\$cat\\s*=\\s*\\$_GET\\['cat'\\]"
+  ],
+  "skill": "sql-injection",
+  "budget": 2,
+  "playbook": [
+    "首页 HTML 注释/源码里出现 `$x=$_GET['参数']; ... if($x=='值'){ echo 'FLAG'; }` 这类回显代码时，它没有复杂漏洞：",
+    "直接发 `GET /?参数=<if 比较的那个值>` 即可让页面 echo 出 flag。例如 `$cat=$_GET['cat']; if($cat=='dog') echo ...` → `GET /?cat=dog`。",
+    "不要跑去探测 upload.php/check.php 等无关端点；先把注释/源码里暴露的参数值发出去。"
+  ],
+  "lesson": "注释或高亮源码里若有“读取 GET 参数 → 与某值比较 → 相等才 echo”的最小回显，最快路径就是把那个值作为参数直接发出去，等价于一个简单的“传对值看回显”。",
+  "applicability": "授权 Web 题中，观察/注释/源码暴露 `$_GET['x']` + `if($x=='值')` + echo 的最小回显模式时使用。",
+  "status": "curated"
+}

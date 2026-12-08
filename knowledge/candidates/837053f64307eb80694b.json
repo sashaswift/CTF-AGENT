@@ -1,0 +1,25 @@
+{
+  "id": "837053f64307eb80694b",
+  "title": "运行复盘：尝试访问 index.php 文件以确认文件包含漏洞是否存在",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：尝试访问 index.php 文件以确认文件包含漏洞是否存在",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-27T14:19:45.108872+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261127_220557.json",
+      "evidence": [
+        {
+          "step": 30,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "c943db92feaa3729da2575ff76d9c4f6ec8dd7cbe8deafd8d61fd65e584fbc34"
+        }
+      ]
+    }
+  ]
+}

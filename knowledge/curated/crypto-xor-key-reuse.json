@@ -1,0 +1,27 @@
+{
+  "id": "crypto-xor-key-reuse",
+  "title": "XOR/RC4：密钥复用攻击（已知明文、多密文、单字节）",
+  "category": "crypto-symmetric",
+  "tags": ["crypto", "xor", "rc4", "密钥复用", "单字节", "known plaintext", "多密文"],
+  "triggers": [
+    "xor",
+    "异或",
+    "rc4",
+    "密钥复用",
+    "单字节",
+    "known plaintext",
+    "one-time pad reuse"
+  ],
+  "skill": "crypto-basic",
+  "budget": 4,
+  "playbook": [
+    "单字节 XOR：对每个 key 0-255 解全文，用可打印字符/常见词打分找 key",
+    "密钥复用（多次一密）：多段密文两两 XOR 消去 key，得到明文 XOR 明文，用空格/词推断",
+    "已知明文：`key = ciphertext XOR plaintext`，再用 key 解其它密文",
+    "RC4 复用：相同 key 产生的 key stream 复用，同理 XOR",
+    "先识别：密文是 hex/base64、长度固定、多次一密特征"
+  ],
+  "lesson": "XOR/RC4 密钥复用可用已知明文或多密文互异或恢复；单字节用打分爆破。",
+  "applicability": "授权 CTF 中 XOR/RC4 密钥复用或单字节异或的场景。",
+  "status": "curated"
+}

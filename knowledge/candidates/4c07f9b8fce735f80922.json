@@ -1,0 +1,38 @@
+{
+  "id": "4c07f9b8fce735f80922",
+  "title": "运行复盘：CBC 块拼接可绕过 addslashes 转义实现 SQL 注入",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：CBC 块拼接可绕过 addslashes 转义实现 SQL 注入",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-06T13:10:41.234915+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261206_211029.json",
+      "evidence": [
+        {
+          "step": 2,
+          "action": "run_python",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "c0d85faa0bd8d075f35a51434d0c4f20827646b24d0b4ee0f70efa9ecbdd7403"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261207_231832.json",
+      "evidence": [
+        {
+          "step": 2,
+          "action": "run_python",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "c0d85faa0bd8d075f35a51434d0c4f20827646b24d0b4ee0f70efa9ecbdd7403"
+        }
+      ]
+    }
+  ]
+}

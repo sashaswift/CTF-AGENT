@@ -1,0 +1,38 @@
+{
+  "id": "5e70d6aedf9088dd0cd6",
+  "title": "运行复盘：natas18 的 admin 会话 ID 在 1..maxid 内，可枚举",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：natas18 的 admin 会话 ID 在 1..maxid 内，可枚举",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-05T10:39:19.219101+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261205_183848.json",
+      "evidence": [
+        {
+          "step": 2,
+          "action": "run_python",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "249b8b11079d41395a165a9b5b872f6412c1f87edd262fc182d4dc8712a9ca37"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261207_223538.json",
+      "evidence": [
+        {
+          "step": 2,
+          "action": "run_python",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "249b8b11079d41395a165a9b5b872f6412c1f87edd262fc182d4dc8712a9ca37"
+        }
+      ]
+    }
+  ]
+}

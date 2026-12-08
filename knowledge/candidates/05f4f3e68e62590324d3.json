@@ -1,0 +1,25 @@
+{
+  "id": "05f4f3e68e62590324d3",
+  "title": "运行复盘：使用双写绕过黑名单过滤，尝试读取 /var/lib/mysql-files/flag 文件",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：使用双写绕过黑名单过滤，尝试读取 /var/lib/mysql-files/flag 文件",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-28T12:24:06.822452+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261128_201010.json",
+      "evidence": [
+        {
+          "step": 30,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "a0c12f232cda231d491b2fd8a324558fb7b2e08de770f10b9f9974bb1df18d89"
+        }
+      ]
+    }
+  ]
+}

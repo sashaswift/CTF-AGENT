@@ -1,0 +1,40 @@
+{
+  "id": "crypto-classical-ciphers",
+  "category": "crypto",
+  "title": "古典密码：凯撒/维吉尼亚/Playfair/栅栏/培根识别与破解",
+  "tags": [
+    "crypto",
+    "凯撒",
+    "caesar",
+    "维吉尼亚",
+    "vigenere",
+    "playfair",
+    "栅栏",
+    "rail",
+    "培根",
+    "bacon",
+    "古典"
+  ],
+  "triggers": [
+    "凯撒",
+    "caesar",
+    "维吉尼亚",
+    "vigenere",
+    "playfair",
+    "栅栏",
+    "rail fence",
+    "培根",
+    "bacon",
+    "columnar"
+  ],
+  "skill": "crypto-basic",
+  "budget": 4,
+  "playbook": [
+    "先识别：凯撒=整体平移（试 26 个偏移看可读）、维吉尼亚=重复 key（Kasiski/IC 找 key 长）、栅栏=按行重排、培根=5 位 ab 编码",
+    "用 python/cyberchef：凯撒全偏移、维吉尼亚 `vigenere` 库或破解、栅栏按行数重排",
+    "古典密文通常全大写/去空格，先规整再解"
+  ],
+  "status": "curated",
+  "lesson": "古典密码识别看形态：单字母替换=凯撒/仿射、多表=维吉尼亚/autokey、重排=栅栏/columnar。用频率/IC 判断。",
+  "applicability": "授权 CTF 中对应题型时使用。"
+}

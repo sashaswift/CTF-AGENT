@@ -1,0 +1,25 @@
+{
+  "id": "c8e3542dbd6ab5917ac0",
+  "title": "运行复盘：通过双写绕过过滤器获取 flag 的第一字符",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：通过双写绕过过滤器获取 flag 的第一字符",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-27T09:13:23.700398+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261127_170210.json",
+      "evidence": [
+        {
+          "step": 40,
+          "action": "bypass_lab",
+          "ok": true,
+          "status": null,
+          "exit_code": null,
+          "observation_sha256": "f73ea64e58d5c5555bd46cb3c3fe24fecb9b22be9c555452fe7fffd93ed6bd0e"
+        }
+      ]
+    }
+  ]
+}

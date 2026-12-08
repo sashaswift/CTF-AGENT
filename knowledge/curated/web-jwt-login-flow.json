@@ -1,0 +1,28 @@
+{
+  "id": "web-jwt-login-flow",
+  "title": "JWT 登录：POST /token 拿 token → 探索受保护端点（company_id 等）",
+  "category": "web-auth",
+  "tags": ["web", "jwt", "login", "token", "/token", "FastAPI", "access_token", "Bearer", "demo", "company_id", "受保护端点"],
+  "triggers": [
+    "action\\s*=\\s*[\"']?/token[\"']?",
+    "login for access token",
+    "demo account",
+    "access_token",
+    "eyJ[A-Za-z0-9_.-]+",
+    "FastAPI",
+    "/company/.*/jobs",
+    "/edit_profile"
+  ],
+  "skill": "auth-session",
+  "budget": 6,
+  "playbook": [
+    "登录表单 POST 到 /token（FastAPI）时：先 POST `username=...&password=...`（urlencoded）到 /token 拿 JWT；若页面给 demo 账号（如 demo/demo）就先用它登录",
+    "拿到 JWT 后带 `Authorization: Bearer <jwt>` 探索受保护端点：/company/{id}/jobs、/edit_profile/{id}、/ping 等",
+    "登录失败/拿不到 token 时：试 SQLi（username=' or '1'='1）、爆破常见密码、或直接伪造 JWT（弱密钥/alg=none）",
+    "受保护端点的路径参数（如 company_id）常可 SQLi：带 Bearer 后测试 `.../jobs` 里 company_id 的注入与数据导出",
+    "用 /openapi.json、/docs 枚举全部端点与参数，避免对不存在参数（?id=）白打"
+  ],
+  "lesson": "FastAPI JWT 题流程是固定的：POST /token 登录拿 token → 带 Bearer 访问受保护端点。先枚举 /openapi.json 看端点，别在 ?id= 这类不存在的参数上耗步数。",
+  "applicability": "授权 CTF 中登录表单 POST 到 /token 或返回 JWT/access_token 的 FastAPI/后端题；拿 token 后需访问受保护端点取 flag。",
+  "status": "curated"
+}

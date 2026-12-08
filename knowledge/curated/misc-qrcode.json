@@ -1,0 +1,29 @@
+{
+  "id": "misc-qrcode",
+  "category": "misc-forensics",
+  "title": "取证：二维码解码与修复（分割/遮挡/容错）",
+  "tags": [
+    "misc",
+    "qrcode",
+    "二维码",
+    "zbar",
+    "zbarimg",
+    "纠错"
+  ],
+  "triggers": [
+    "qrcode",
+    "二维码",
+    "qr\\b",
+    "zbar"
+  ],
+  "skill": "misc-forensics-basic",
+  "budget": 3,
+  "playbook": [
+    "`zbarimg x.png` 或 `python pyzbar`/`cv2.QRCodeDetector` 解码",
+    "解码失败→检查是否部分遮挡/多段二维码/需要先图像处理（放大、二值化、补角）",
+    "多个二维码拼接或分段时按序拼接后再解"
+  ],
+  "status": "curated",
+  "lesson": "二维码解码失败先看是遮挡/分段/容错不足，预处理（二值化/补定位角）后重解。",
+  "applicability": "授权 CTF 中对应题型时使用。"
+}

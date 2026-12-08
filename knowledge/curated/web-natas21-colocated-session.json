@@ -1,0 +1,31 @@
+{
+  "id": "web-natas21-colocated-session",
+  "category": "web-auth",
+  "title": "Natas21 共站会话注入：experimenter 写 admin=1，共享 PHPSESSID",
+  "tags": [
+    "web",
+    "natas",
+    "session",
+    "colocated",
+    "experimenter",
+    "共享",
+    "admin"
+  ],
+  "triggers": [
+    "natas21",
+    "colocated",
+    "experimenter",
+    "regular user"
+  ],
+  "skill": "auth-session",
+  "budget": 2,
+  "playbook": [
+    "主站只读 `$_SESSION[\"admin\"]==1`；页面提示与 `natas21-experimenter.natas.labs.overthewire.org` 共站共享 session",
+    "experimenter 源码：`if(array_key_exists(\"submit\",$_REQUEST)){ foreach($_REQUEST as $k=>$v) $_SESSION[$k]=$v; }`——任意键都能写进共享 session",
+    "先 GET 主站拿 PHPSESSID，再用**同一个 PHPSESSID** POST `natas21-experimenter.../index.php` 的 `admin=1&submit=1`，最后用同一 sid GET 主站 -> `You are an admin`",
+    "在**一个 run_python 脚本**里完成：GET主站(取sid) -> POST experimenter(admin=1) -> GET主站(拿口令)；`?debug=1` 可确认 session 内容；不要用 SQL"
+  ],
+  "lesson": "natas21 与 experimenter 共站共享 session 文件；用同一个 PHPSESSID 在 experimenter 写 admin=1，主站即成 admin。",
+  "applicability": "授权 CTF/Natas 中主站与子站共站共享 session、子站可写任意 session 键的题。",
+  "status": "curated"
+}

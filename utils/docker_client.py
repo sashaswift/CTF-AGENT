@@ -59,14 +59,17 @@ class DockerExecutor(BaseExecutor):
             completed = subprocess.run(
                 cmd,
                 capture_output=True,
-                text=True,
+                # 不能用 text=True：Windows 中文环境按 GBK 解码，遇到 UTF-8/非 GBK 字节
+                # 会在 reader 线程抛 UnicodeDecodeError，导致输出拿不到、工具报 output=None。
+                encoding="utf-8",
+                errors="replace",
                 timeout=timeout or self.default_timeout,
                 check=False,
             )
             return CommandResult(
                 exit_code=completed.returncode,
-                output=completed.stdout,
-                error=completed.stderr,
+                output=completed.stdout or "",
+                error=completed.stderr or "",
             )
         except subprocess.TimeoutExpired as exc:
             stdout = exc.stdout or ""

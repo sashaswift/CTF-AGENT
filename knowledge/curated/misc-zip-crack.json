@@ -1,0 +1,35 @@
+{
+  "id": "misc-zip-crack",
+  "title": "取证：ZIP 破解、伪加密、嵌套与损坏修复",
+  "category": "misc-forensics",
+  "tags": [
+    "misc",
+    "zip",
+    "压缩包",
+    "伪加密",
+    "爆破",
+    "john",
+    "zip2john",
+    "嵌套"
+  ],
+  "triggers": [
+    "\\.zip",
+    "压缩包",
+    "伪加密",
+    "zip2john",
+    "zip.*密码",
+    "暴力破解.*zip"
+  ],
+  "skill": "misc-forensics-basic",
+  "budget": 4,
+  "playbook": [
+    "伪加密：改 zip 的 encryption flag（第 6 字节 0x00/0x09），或 `ZipCrypto` 头 bit 0/1 置 0 可无密码解",
+    "真密码爆破：`zip2john x.zip > h.txt` + `john --wordlist=rockyou h.txt`；hashcat `-m 13600`",
+    "嵌套 zip/多层：逐层解，注意解出的仍是 zip",
+    "损坏修复：`zip -FF` 修复损坏 header；binwalk/foremost 提取嵌套文件",
+    "先看是否有明文（无密码、可读注释、内含提示）"
+  ],
+  "lesson": "ZIP 先试伪加密与无密码，真密码用 john/hashcat 字典；损坏用 zip -FF/binwalk 修复提取。",
+  "applicability": "授权 CTF 取证题中的 zip/压缩包场景。",
+  "status": "curated"
+}

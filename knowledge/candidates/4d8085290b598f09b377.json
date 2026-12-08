@@ -1,0 +1,38 @@
+{
+  "id": "4d8085290b598f09b377",
+  "title": "运行复盘：natas20 的 myread 按 \\n 和空格切分 session 文件，注入 admin 1 即可变 admin",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：natas20 的 myread 按 \\n 和空格切分 session 文件，注入 admin 1 即可变 admin",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-05T14:10:51.136984+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261205_221040.json",
+      "evidence": [
+        {
+          "step": 2,
+          "action": "run_python",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "93c7bc18c58579fc641bc55a2d0bb39ad847ac5694f445e601031b27b2e84242"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261207_224015.json",
+      "evidence": [
+        {
+          "step": 2,
+          "action": "run_python",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "20683779e1fcb8da0aab43fadc714220561db5b633cda6f923e9e5dc122fea65"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "78ce21bd08278ce8e392",
+  "title": "运行复盘：通过调整文件路径和编码方式绕过过滤器读取flag.php",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：通过调整文件路径和编码方式绕过过滤器读取flag.php",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-27T15:38:26.850766+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261127_232015.json",
+      "evidence": [
+        {
+          "step": 30,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "92da7db3e4c92124ab0849c8ca37e93cc777af9fe7b535f88602bbdb14079537"
+        }
+      ]
+    }
+  ]
+}

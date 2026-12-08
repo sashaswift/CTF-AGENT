@@ -1,0 +1,27 @@
+{
+  "id": "web-php-type-juggling",
+  "title": "PHP 类型混淆：弱比较、0e 魔法哈希、strcmp 绕过登录",
+  "category": "web-auth",
+  "tags": ["web", "php", "类型混淆", "==", "0e", "md5", "strcmp", "弱比较", "登录绕过"],
+  "triggers": [
+    "0e[0-9]{20,}",
+    "md5.*==",
+    "type juggling",
+    "类型混淆",
+    "strcmp",
+    "弱比较",
+    "php.*=="
+  ],
+  "skill": "auth-session",
+  "budget": 4,
+  "playbook": [
+    "PHP 弱比较 `==`：数字/字符串转数值，`'0e...' == '0e...'`（科学计数 0）为真；`\"0\" == \"abc\"` 在 PHP8 为假需换方向",
+    "魔法哈希：找 md5/sha1 结果是 `0e\\d+` 的字符串（如 `QNKCDZO`），让 `md5($a)==md5($b)` 两个 0e 串为真",
+    "strcmp($a,$b)==0：传数组 `strcmp[]=0` 使比较返回 NULL==0 为真",
+    "`in_array` 非严格 + 数字：`in_array(0, [...] )` 用 0 绕过",
+    "先看源码判定用 `==` 还是 `===`：`===` 不受 0e 影响"
+  ],
+  "lesson": "PHP `==` 弱比较能用 0e 魔法哈希、strcmp 数组、数值转换绕过登录；`===` 则不行，先确认比较符号。",
+  "applicability": "授权 CTF 中登录判定用 PHP `==`/strcmp/in_array 等弱比较的场景。",
+  "status": "curated"
+}

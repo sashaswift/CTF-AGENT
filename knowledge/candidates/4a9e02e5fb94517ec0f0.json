@@ -1,0 +1,25 @@
+{
+  "id": "4a9e02e5fb94517ec0f0",
+  "title": "运行复盘：通过内联注释拆分关键字并调整 payload 结构以绕过过滤器",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：通过内联注释拆分关键字并调整 payload 结构以绕过过滤器",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-01T03:41:24.922076+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261201_112416.json",
+      "evidence": [
+        {
+          "step": 23,
+          "action": "bypass_lab",
+          "ok": true,
+          "status": null,
+          "exit_code": null,
+          "observation_sha256": "90e22f387810101bd7a451607f46bb70a61669185c6a15edcd6181ce4a55bde1"
+        }
+      ]
+    }
+  ]
+}

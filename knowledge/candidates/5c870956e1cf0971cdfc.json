@@ -1,0 +1,25 @@
+{
+  "id": "5c870956e1cf0971cdfc",
+  "title": "运行复盘：尝试注入单引号以触发 SQL 错误或不同响应",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：尝试注入单引号以触发 SQL 错误或不同响应",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-01T16:54:46.042403+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261202_003933.json",
+      "evidence": [
+        {
+          "step": 20,
+          "action": "http_request",
+          "ok": true,
+          "status": 401,
+          "exit_code": 0,
+          "observation_sha256": "447bb19635aa57ba47704f2c4838ff795c6a1afae2e3a0dc1a4de4bc0e9fa0a6"
+        }
+      ]
+    }
+  ]
+}

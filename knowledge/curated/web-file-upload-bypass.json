@@ -1,0 +1,27 @@
+{
+  "id": "web-file-upload-bypass",
+  "title": "文件上传：扩展名/内容/上传解析绕过",
+  "category": "web-upload",
+  "tags": ["web", "upload", "上传", "php", "webshell", ".htaccess", "图片马", "phar", "mime"],
+  "triggers": [
+    "上传",
+    "upload",
+    "webshell",
+    ".php",
+    ".htaccess",
+    "文件上传",
+    "phar"
+  ],
+  "skill": "file-upload",
+  "budget": 5,
+  "playbook": [
+    "先确认上传后文件可访问路径与解析方式（.php 直接执行 / .htaccess / 静态）",
+    "扩展名绕过：`.php5`/`.phtml`/`.pht`、`php` 大小写、`%00`、双重扩展 `.php.jpg`、`.user.ini`、`.htaccess`",
+    "内容检测绕过：图片马（PNG/JPG 头 + PHP）、MIME 伪造、上传 `.htaccess` 使 `AddType application/x-httpd-php .jpg`",
+    "文件包含配合：上传图片马后用 LFI 包含执行；`phar://` 触发反序列化",
+    "访问路径：`/uploads/<filename>`、时间戳/随机名时读响应或扫描 uploads 目录"
+  ],
+  "lesson": "上传题先搞清楚解析器：能直接执行就上 webshell，不能就配合 LFI 或 .htaccess/phar。扩展名/内容/MIME 逐项绕过。",
+  "applicability": "授权 CTF 中存在上传入口、扩展名或内容校验的场景。",
+  "status": "curated"
+}

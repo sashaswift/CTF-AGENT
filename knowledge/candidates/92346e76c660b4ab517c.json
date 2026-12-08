@@ -1,0 +1,25 @@
+{
+  "id": "92346e76c660b4ab517c",
+  "title": "运行复盘：后端以 `passthru(\"grep -i $key dictionary.txt\")` 执行，未过滤分号，分号后 cat 可读取 natas10 口令。",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：后端以 `passthru(\"grep -i $key dictionary.txt\")` 执行，未过滤分号，分号后 cat 可读取 natas10 口令。",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-02T01:30:11.063468+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261202_092857.json",
+      "evidence": [
+        {
+          "step": 4,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "efc08d0a98ed0d0ba5706e0127364fb085bd5725aa4748124077ac653aaeedc7"
+        }
+      ]
+    }
+  ]
+}

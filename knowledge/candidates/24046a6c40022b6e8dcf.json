@@ -1,0 +1,25 @@
+{
+  "id": "24046a6c40022b6e8dcf",
+  "title": "运行复盘：访问 robots.txt 可能揭示隐藏目录，进而找到 users.txt",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：访问 robots.txt 可能揭示隐藏目录，进而找到 users.txt",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-02T03:58:23.533856+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261202_114901.json",
+      "evidence": [
+        {
+          "step": 19,
+          "action": "http_request",
+          "ok": true,
+          "status": 404,
+          "exit_code": 0,
+          "observation_sha256": "1049fb4c0d34dcaee049f79e26a8735d6873a54927eac582eb9a55ab11e5d25c"
+        }
+      ]
+    }
+  ]
+}

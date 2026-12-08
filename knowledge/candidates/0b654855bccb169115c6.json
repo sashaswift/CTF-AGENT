@@ -1,0 +1,25 @@
+{
+  "id": "0b654855bccb169115c6",
+  "title": "运行复盘：str1='easy' 替换后缩短2字节，L1=4 读入吞掉 '\";'，rest 从 s:4:\"str2\" 开始合法；str2 值作为字符串被解析，但 getflag 串含引号可能",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：str1='easy' 替换后缩短2字节，L1=4 读入吞掉 '\";'，rest 从 s:4:\"str2\" 开始合法；str2 值作为字符串被解析，但 getflag 串含引号可能破坏结构触发对象实例化",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-18T03:36:24.632847+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261118_113139.json",
+      "evidence": [
+        {
+          "step": 40,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "c72fac9fd118f9d013240134bd05999a647fd8569f0522d5b9a92289e6619538"
+        }
+      ]
+    }
+  ]
+}

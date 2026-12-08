@@ -1,0 +1,25 @@
+{
+  "id": "d90bdf2b9341fbd5b5d0",
+  "title": "运行复盘：修正 PHP 命令的引号和路径问题，确保在容器内生成 PHAR 文件并正确触发反序列化漏洞",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：修正 PHP 命令的引号和路径问题，确保在容器内生成 PHAR 文件并正确触发反序列化漏洞",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-07T09:00:29.688302+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261207_165006.json",
+      "evidence": [
+        {
+          "step": 20,
+          "action": "run_command",
+          "ok": false,
+          "status": null,
+          "exit_code": 2,
+          "observation_sha256": "425c6326b78e6687af9b4502aec12be8cfff4683d2e88d354c0616e16a2fc40a"
+        }
+      ]
+    }
+  ]
+}

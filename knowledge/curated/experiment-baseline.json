@@ -1,0 +1,9 @@
+{
+  "id": "experiment-baseline",
+  "title": "CTF 实验基线与题型分流",
+  "category": "general",
+  "tags": ["ctf", "web", "sql", "crypto", "reverse", "pwn", "misc", "基线", "实验"],
+  "lesson": "先识别输入、输出、运行环境和题目约束。Web 保存请求方法、参数和会话并做单变量对照；Crypto 先确定编码与密码算法的区别；Reverse 先识别文件格式、架构与输入校验流程；Pwn 先明确架构、保护和崩溃是否可复现；Misc 先检查文件签名、元数据与嵌套结构。未经实验证据不要把猜测写成结论。",
+  "applicability": "初步题型未知时的分流原则；不是具体题目的解法。",
+  "status": "curated"
+}

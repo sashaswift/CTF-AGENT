@@ -1,0 +1,25 @@
+{
+  "id": "6c4648d0021ca417a429",
+  "title": "运行复盘：附件中的文本文件可能包含编码的 flag",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：附件中的文本文件可能包含编码的 flag",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-05T07:10:33.542490+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261205_150425.json",
+      "evidence": [
+        {
+          "step": 20,
+          "action": "file_inspect",
+          "ok": true,
+          "status": null,
+          "exit_code": null,
+          "observation_sha256": "8eea49a52211f5acdf9ada6af49c2e8d4e224a077ab15d5e6bdb304e26021ea7"
+        }
+      ]
+    }
+  ]
+}

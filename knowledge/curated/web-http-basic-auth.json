@@ -1,0 +1,34 @@
+{
+  "id": "web-http-basic-auth",
+  "category": "web-auth",
+  "title": "HTTP Basic Auth：Natas 等每关需 Authorization: Basic 认证",
+  "tags": [
+    "web",
+    "basic",
+    "Authorization",
+    "Basic",
+    "natas",
+    "HTTP 认证",
+    "base64",
+    "WWW-Authenticate"
+  ],
+  "triggers": [
+    "Authorization\\s*[:：]\\s*Basic",
+    "WWW-Authenticate",
+    "HTTP Basic",
+    "natas.*password",
+    "Basic.*认证",
+    "认证.*用户名.*密码"
+  ],
+  "skill": "auth-session",
+  "budget": 3,
+  "playbook": [
+    "HTTP Basic 认证：把 Authorization: Basic base64(用户名:密码) 放进每次请求的 headers（如 natas 用 natas<N>:<上一关口令>）",
+    "遇到 401 + WWW-Authenticate: Basic 即需 Basic 认证，补齐 base64 凭据重发",
+    "用户名/密码在题目描述或上一关拿到；natas0 通常无密码（空凭据直接访问）",
+    "token 类用 Bearer，Basic 用 Authorization: Basic，两者不要混"
+  ],
+  "status": "curated",
+  "lesson": "Basic Auth 就是把 user:pass 做 base64 后放进 Authorization 头；Natas 每关都要带当前关口令认证后才能看到源码/口令。",
+  "applicability": "授权 CTF/Natas 中对应场景时使用。"
+}

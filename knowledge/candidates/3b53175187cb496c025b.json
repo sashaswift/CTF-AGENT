@@ -1,0 +1,25 @@
+{
+  "id": "3b53175187cb496c025b",
+  "title": "运行复盘：尝试使用更长的双写绕过过滤器",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：尝试使用更长的双写绕过过滤器",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-01T16:33:12.073014+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261202_001657.json",
+      "evidence": [
+        {
+          "step": 20,
+          "action": "http_request",
+          "ok": true,
+          "status": 404,
+          "exit_code": 0,
+          "observation_sha256": "c72a1e4c82339b1bf626a3eb2a2a84ab041698a1988d2d807a98a8e4fab1880d"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "web-natas33-phar-object-injection",
+  "category": "web-deserialization",
+  "title": "Natas33：上传 PHP 木马 + PHAR 元数据对象注入执行读 natas34",
+  "tags": [
+    "web",
+    "natas",
+    "php",
+    "反序列化",
+    "PHAR",
+    "object injection",
+    "md5_file",
+    "Executor"
+  ],
+  "triggers": [
+    "natas33",
+    "Executor",
+    "md5_file",
+    "phar",
+    "Firmware Update",
+    "uploadedfile"
+  ],
+  "skill": "deserialization-injection",
+  "budget": 2,
+  "playbook": [
+    "源码 `class Executor`：`__construct` 把 $_POST['filename'] 存为保存文件名并 move_uploaded_file；`__destruct` 里 `chdir('/natas33/upload/'); if(md5_file($filename) == $signature){ passthru(\"php $filename\"); }`",
+    "第一步上传 PHP 木马 `rce.php`（内容 `<?php echo file_get_contents(\"/etc/natas_webpass/natas34\"); ?>`），filename 字段 = rce.php",
+    "第二步用 PHP `Phar` 构造 test.phar，`setMetadata(new Executor)` 令 filename='rce.php'、signature=md5(rce 内容)；upload 的 filename 字段填 `phar://test.phar/test.txt`，让 `md5_file()` 走 phar 包装器触发元数据反序列化",
+    "反序列化出的 Executor 的 __destruct 重跑 md5 校验并通过，`passthru(\"php rce.php\")` 输出 natas34 口令；构造 phar 需要 php（phar.readonly=false）"
+  ],
+  "lesson": "natas33 用 md5_file($filename) 校验上传文件签名；phar:// 路径会触发 phar 元数据反序列化（对象注入），注入 Executor 令其通过校验并执行上传的 php 木马读 natas34。",
+  "applicability": "授权 CTF/Natas 中 PHP phar:// 反序列化 + md5_file 校验 + move_uploaded_file 可写木马的题。",
+  "status": "curated"
+}

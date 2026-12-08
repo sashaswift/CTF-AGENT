@@ -1,0 +1,33 @@
+{
+  "id": "misc-memory-forensics",
+  "category": "misc-forensics",
+  "title": "取证：内存镜像分析（volatility）",
+  "tags": [
+    "misc",
+    "mem",
+    "volatility",
+    "内存",
+    "memory",
+    "dump",
+    "pslist",
+    "strings"
+  ],
+  "triggers": [
+    "\\.mem",
+    "volatility",
+    "内存取证",
+    "memory dump",
+    "imageinfo",
+    "pslist"
+  ],
+  "skill": "misc-forensics-basic",
+  "budget": 5,
+  "playbook": [
+    "`volatility -f x.mem imageinfo` 定 profile，再 `pslist`/`filescan`/`cmdline`/`dumpfiles`",
+    "`volatility -f x.mem --profile=X filescan | grep flag` 找文件",
+    "`strings x.mem | grep -Ei 'flag|ctf'` 直接扫内存找 flag/口令"
+  ],
+  "status": "curated",
+  "lesson": "内存取证优先 volatility 的 filescan 找 flag 文件 + strings 直接扫，再考虑 dump 进程/浏览器缓存。",
+  "applicability": "授权 CTF 中对应题型时使用。"
+}

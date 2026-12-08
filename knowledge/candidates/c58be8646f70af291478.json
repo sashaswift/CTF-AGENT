@@ -1,0 +1,25 @@
+{
+  "id": "c58be8646f70af291478",
+  "title": "运行复盘：natas17 只有时间差可用，可用 IF(ASCII(substr(password,N,1))>mid,SLEEP(1),0) 二分",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：natas17 只有时间差可用，可用 IF(ASCII(substr(password,N,1))>mid,SLEEP(1),0) 二分",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-05T09:05:16.879698+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261205_170225.json",
+      "evidence": [
+        {
+          "step": 2,
+          "action": "run_python",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "44169ee4f87be8627121f822859158d71294f3a335b12265032b0ab407cc04c8"
+        }
+      ]
+    }
+  ]
+}

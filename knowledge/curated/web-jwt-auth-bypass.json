@@ -1,0 +1,28 @@
+{
+  "id": "web-jwt-auth-bypass",
+  "title": "JWT/会话：alg 混淆、none、弱密钥、越权",
+  "category": "web-auth",
+  "tags": ["web", "auth", "jwt", "会话", "cookie", "越权", "alg", "none", "rs256", "hs256"],
+  "triggers": [
+    "jwt",
+    "json web token",
+    "eyJ",
+    "Authorization.*Bearer",
+    "alg.*none",
+    "越权",
+    "会话",
+    "cookie.*jwt"
+  ],
+  "skill": "auth-session",
+  "budget": 4,
+  "playbook": [
+    "拿到 JWT 先看头：`eyJ...` base64 解 header，识别 alg（HS256/RS256/none）",
+    "alg 混淆：把 RS256 改成 HS256，用公钥(RS256 的公钥)当 HS256 的密钥签名；alg=none 直接改 payload 不签名",
+    "弱密钥：HS256 用字典爆破密钥（john/hashcat/hmac），再伪造 token",
+    "越权：改 payload 里的 uid/role/admin 字段重签；注意验证的是 header.alg 还是 key",
+    "会话类：越权换 uid/obj id、改 cookie、角色枚举"
+  ],
+  "lesson": "JWT 题核心是密钥与 alg：能爆破 HS256 密钥、能 RS256→HS256 用公钥签名、alg=none 不签名，伪造后改 admin/uid。",
+  "applicability": "授权 CTF 中登录、对象编号、角色、Cookie 或 JWT 线索的越权/会话场景。",
+  "status": "curated"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "2600dcc66faf7878c507",
+  "title": "运行复盘：HANDLER 语句不触发 select 过滤，且堆叠查询回显能读出 1919810931114514 表数据（flag）。",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：HANDLER 语句不触发 select 过滤，且堆叠查询回显能读出 1919810931114514 表数据（flag）。",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-08T15:46:55.364833+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261208_234255.json",
+      "evidence": [
+        {
+          "step": 10,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "65f4111a8f01c069c261776885a3f481d6dfec1bf65ac12672858a2da4c78f3b"
+        }
+      ]
+    }
+  ]
+}

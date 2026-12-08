@@ -1,0 +1,25 @@
+{
+  "id": "147cee5c9b7883d44439",
+  "title": "运行复盘：通过路径穿越读取flag文件",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：通过路径穿越读取flag文件",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-27T14:26:41.702787+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261127_222322.json",
+      "evidence": [
+        {
+          "step": 6,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "0dbe8c3afe973e0c65e6f44cb478ba593518e733a5560786228b60b99dc7c3fa"
+        }
+      ]
+    }
+  ]
+}

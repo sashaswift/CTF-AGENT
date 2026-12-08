@@ -1,0 +1,22 @@
+{
+  "id": "sql-sqlmap-waf-false-negative",
+  "title": "SQL 注入：sqlmap 在有 WAF 时的否定结论不可信",
+  "category": "web-sql",
+  "tags": ["sql", "sqli", "sqlmap", "waf", "false negative", "动态"],
+  "triggers": [
+    "does not appear to be dynamic",
+    "sqlmap",
+    "not injectable",
+    "\\bwaf\\b"
+  ],
+  "skill": "sql-injection",
+  "budget": 3,
+  "playbook": [
+    "sqlmap 的否定结论只对“未被中间层改写的请求”有效",
+    "已知 WAF/过滤器时，先手工构造（bypass_lab、双写），或给 sqlmap 配 tamper",
+    "不要因为 sqlmap 说不可注入就放弃注入点；它的 payload 会被过滤器抹掉"
+  ],
+  "lesson": "有 WAF 时 sqlmap 测的是被改写后的请求，false negative 很常见。它的“not injectable”不构成“无漏洞”的证据。",
+  "applicability": "授权 SQL 注入题中，sqlmap 给出否定结论且存在已知 WAF/过滤器时使用。",
+  "status": "curated"
+}

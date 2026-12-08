@@ -1,0 +1,25 @@
+{
+  "id": "8054b0837cacbd8fb8d1",
+  "title": "运行复盘：哈希格式可能为标准 MD5 而非 Raw-MD5，且需确保字典路径正确",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：哈希格式可能为标准 MD5 而非 Raw-MD5，且需确保字典路径正确",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-01T09:36:56.333875+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261201_171642.json",
+      "evidence": [
+        {
+          "step": 29,
+          "action": "run_command",
+          "ok": false,
+          "status": null,
+          "exit_code": 1,
+          "observation_sha256": "23c8bbad81663026cb5b29538088c9b25b84964129d13a06e82541868b7aae10"
+        }
+      ]
+    }
+  ]
+}

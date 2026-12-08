@@ -1,0 +1,25 @@
+{
+  "id": "460c3d4ed395268c6450",
+  "title": "运行复盘：获取首页HTML以确定真实表单提交端点和字段名",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：获取首页HTML以确定真实表单提交端点和字段名",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-28T09:56:33.893229+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261128_173147.json",
+      "evidence": [
+        {
+          "step": 13,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "c0bf07deed49ef77c4cd42e3a4d74b15b8a3f4c1e5450dd8ff2d4031419f0a73"
+        }
+      ]
+    }
+  ]
+}

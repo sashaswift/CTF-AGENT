@@ -1,0 +1,25 @@
+{
+  "id": "350d560c3048b2624955",
+  "title": "运行复盘：使用管道符将flag文件内容进行base64编码并写入新文件以绕过过滤",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：使用管道符将flag文件内容进行base64编码并写入新文件以绕过过滤",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-28T10:53:50.031189+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261128_182419.json",
+      "evidence": [
+        {
+          "step": 30,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "8b2bd1061cf0d9c2bb9824159bbe1dff6962ec04515e5f2683f32e6a552657d8"
+        }
+      ]
+    }
+  ]
+}

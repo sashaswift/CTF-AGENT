@@ -1,0 +1,35 @@
+{
+  "id": "reverse-xor-string",
+  "title": "逆向：字符串异或/RC4/base64 混淆还原",
+  "category": "reverse-static",
+  "tags": [
+    "reverse",
+    "xor",
+    "字符串",
+    "rc4",
+    "base64",
+    "混淆",
+    "还原明文",
+    "硬编码"
+  ],
+  "triggers": [
+    "xor.*字符串",
+    "字符串.*异或",
+    "\\bkey\\b.*xor",
+    "rc4.*字符串",
+    "硬编码.*flag",
+    "混淆.*字符串"
+  ],
+  "skill": "reverse-static-basic",
+  "budget": 4,
+  "playbook": [
+    "`strings` 找可疑硬编码 key 与加密字节（可能 base64/hex）",
+    "识别混淆：字节 XOR 固定 key（对每个 key 0-255 解，打分选可读）、RC4（找 256 字节初始化/已知 key）",
+    "`gdb`/`objdump` 定位解密函数，或直接本地 python 重放解密逻辑",
+    "base64 嵌套：先解 base64 看是否可读/二次异或",
+    "flag 可能就是某段解密后的可读字符串，比对该平台前缀格式"
+  ],
+  "lesson": "硬编码 flag/字符串常被 XOR 或 base64 混淆，先 strings 找 key，再本地重放解密。",
+  "applicability": "授权 CTF 逆向中字符串/flag 被 XOR、RC4 或 base64 混淆的场景。",
+  "status": "curated"
+}

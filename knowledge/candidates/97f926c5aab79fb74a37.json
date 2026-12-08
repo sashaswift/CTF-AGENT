@@ -1,0 +1,25 @@
+{
+  "id": "97f926c5aab79fb74a37",
+  "title": "运行复盘：检查用户权限以确定是否可以利用FILE权限读取或写入文件",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：检查用户权限以确定是否可以利用FILE权限读取或写入文件",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-01T08:27:35.677286+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261201_161605.json",
+      "evidence": [
+        {
+          "step": 29,
+          "action": "http_request",
+          "ok": true,
+          "status": 404,
+          "exit_code": 0,
+          "observation_sha256": "13a0381bf82012ce782eb626acceffe2fe8e0d3544d3a13104d1fa46cb536907"
+        }
+      ]
+    }
+  ]
+}

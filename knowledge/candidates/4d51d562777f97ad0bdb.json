@@ -1,0 +1,25 @@
+{
+  "id": "4d51d562777f97ad0bdb",
+  "title": "运行复盘：通过登录获取 JWT token 以访问受保护端点",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：通过登录获取 JWT token 以访问受保护端点",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-01T04:39:39.334388+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261201_121640.json",
+      "evidence": [
+        {
+          "step": 30,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "fd790357a925a24ad5b63bb7db557297a14ed52921066cb3c8aeb1e5c1b2a1cf"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "03abf244286a49afc6d8",
+  "title": "运行复盘：提取表单action属性值",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：提取表单action属性值",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-01T08:12:10.861916+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261201_155329.json",
+      "evidence": [
+        {
+          "step": 30,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "29822693e91d118ad2bbb88e7a3c1c2b0bc05e14cc464cdbc7b438100d548861"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "a0d4d98ae45bfe64fa28",
+  "title": "运行复盘：响应末尾的 $flag 赋值即 flag.php 内容，反序列化利用成功",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：响应末尾的 $flag 赋值即 flag.php 内容，反序列化利用成功",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-18T05:12:49.766390+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261118_131134.json",
+      "evidence": [
+        {
+          "step": 12,
+          "action": "submit_flag",
+          "ok": true,
+          "status": null,
+          "exit_code": null,
+          "observation_sha256": "f0bde7a4e7ff42d74a21760e7f96f558b9aad099f3b62d3ba12080817dfd7188"
+        }
+      ]
+    }
+  ]
+}

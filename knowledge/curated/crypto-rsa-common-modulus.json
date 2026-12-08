@@ -1,0 +1,31 @@
+{
+  "id": "crypto-rsa-common-modulus",
+  "title": "RSA：共模攻击（同一 n，两对 e,c）",
+  "category": "crypto-rsa",
+  "tags": [
+    "crypto",
+    "rsa",
+    "共模",
+    "common modulus",
+    "n 相同",
+    "两对 e"
+  ],
+  "triggers": [
+    "共模",
+    "common modulus",
+    "同一.*n",
+    "n\\s*相同",
+    "两对.*e"
+  ],
+  "skill": "crypto-rsa-basic",
+  "budget": 3,
+  "playbook": [
+    "同一 n、两对 (e1,c1) 与 (e2,c2) 且 gcd(e1,e2)=1 ⇒ 共模攻击",
+    "扩展欧几里得求 a,b 使 a*e1 + b*e2 = 1，则 m = c1^a * c2^b mod n",
+    "注意结果取正：a 或 b 为负时求模逆",
+    "用 sage/libnum 实现，验证 m 是否为可读明文"
+  ],
+  "lesson": "两对密文共 n 且指数互素时，用扩展欧几里得组合两密文直接解出明文。",
+  "applicability": "授权 CTF 中同一 RSA 模数、多组 (e,c) 的场景。",
+  "status": "curated"
+}

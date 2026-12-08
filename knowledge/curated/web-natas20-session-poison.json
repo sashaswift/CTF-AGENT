@@ -1,0 +1,32 @@
+{
+  "id": "web-natas20-session-poison",
+  "category": "web-auth",
+  "title": "Natas20 会话投毒：name=foo\\nadmin 1 注入 admin 会话",
+  "tags": [
+    "web",
+    "natas",
+    "session",
+    "投毒",
+    "newline",
+    "session file",
+    "admin"
+  ],
+  "triggers": [
+    "natas20",
+    "mysess_",
+    "session_save_path",
+    "explode",
+    "Change name"
+  ],
+  "skill": "auth-session",
+  "budget": 2,
+  "playbook": [
+    "源码 `myread` 按 `\\n` 和空格把 session 文件拆成 `key value`；`mywrite` 写 `key value\\n`。`name` 直接进 `$_SESSION[\"name\"]`，无过滤",
+    "会话投毒：用**固定 PHPSESSID**，POST `name=foo\\nadmin 1`（换行用 %0A），session 文件里会多出一行 `admin 1`",
+    "然后**用同一个 Session/PHPSESSID** GET `/index.php`，`$_SESSION[\"admin\"]==1` 成立，响应含 `You are an admin`",
+    "在**一个 run_python 脚本**里完成 GET(建会话)->POST(投毒)->GET(拿口令)；Session 复用 + timeout 300；不要用 SQL/union"
+  ],
+  "lesson": "natas20 的 session 文件按换行/空格切分 key value，把 name 注入换行 + admin 1 就能伪造 admin 会话。",
+  "applicability": "授权 CTF/Natas 中 session 文件按换行解析、name 无过滤可注入的题。",
+  "status": "curated"
+}

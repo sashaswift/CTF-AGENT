@@ -1,0 +1,25 @@
+{
+  "id": "38dfc365502de368ecba",
+  "title": "运行复盘：参数cat的值为dog时会触发flag回显",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：参数cat的值为dog时会触发flag回显",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-28T07:45:48.881532+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261128_154514.json",
+      "evidence": [
+        {
+          "step": 2,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "e3961d8f23713b15da30b35671fb8fa9e9ee1c1861572df4133bea1cf9d44f93"
+        }
+      ]
+    }
+  ]
+}

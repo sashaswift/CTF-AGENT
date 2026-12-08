@@ -1,0 +1,37 @@
+{
+  "id": "pwn-ret2libc",
+  "title": "Pwn：栈溢出 ret2libc（泄漏 libc 基址、ROP）",
+  "category": "pwn-binary",
+  "tags": [
+    "pwn",
+    "栈溢出",
+    "ret2libc",
+    "rop",
+    "泄漏",
+    "puts",
+    "got",
+    "libc",
+    "checksec"
+  ],
+  "triggers": [
+    "ret2libc",
+    "栈溢出",
+    "\\brop\\b",
+    "泄漏.*libc",
+    "puts.*got",
+    "canary.*bypass"
+  ],
+  "skill": "pwn-binary-basic",
+  "budget": 5,
+  "playbook": [
+    "checksec 看保护：无 NX/栈可执行可直接 shellcode；开 NX 走 ret2libc",
+    "先找溢出偏移（cyclic 生成 padding），用 cyclic_find 定位覆盖返回地址的偏移",
+    "无 PIE 可直接用固定地址；开 PIE 先泄漏（puts(puts@got) 后返回主函数再算 libc 基址）",
+    "泄漏一个 libc 函数地址后，减去该 libc 的偏移得基址，再调 system 执行 /bin/sh（pop rdi; ret）",
+    "ROP 链：pop rdi; ret 接 /bin/sh 地址再接 system；用 ROPgadget/one_gadget 找 gadget",
+    "交互：用 pwntools recv 泄漏、send payload、interactive()"
+  ],
+  "lesson": "栈溢出 ret2libc：先泄漏一个 libc 地址算基址，再用 ROP 调 system；无 PIE 更快。",
+  "applicability": "授权 Pwn 题中栈溢出且可泄漏 libc 的场景。",
+  "status": "curated"
+}

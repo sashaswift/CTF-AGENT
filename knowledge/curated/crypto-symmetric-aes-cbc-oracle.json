@@ -1,0 +1,27 @@
+{
+  "id": "crypto-symmetric-aes-cbc-oracle",
+  "title": "对称加密：AES-CBC padding oracle 与 IV/ECB 利用",
+  "category": "crypto-symmetric",
+  "tags": ["crypto", "aes", "cbc", "ecb", "padding oracle", "iv", "对称加密", "分组密码"],
+  "triggers": [
+    "aes",
+    "cbc",
+    "ecb",
+    "padding oracle",
+    "\\biv\\b",
+    "分组密码",
+    "对称加密"
+  ],
+  "skill": "crypto-basic",
+  "budget": 5,
+  "playbook": [
+    "识别模式：CBC（有 iv、分组异或）、ECB（相同明文块同密文，发两个相同块验证）",
+    "AES-CBC padding oracle：改密文逐字节，服务端报 padding 错误做 1-bit oracle，逐字节推中间态再异或得明文",
+    "改 IV 控制首块明文：新明文 = 旧明文 XOR 旧IV XOR 新IV",
+    "AES-ECB：字节翻转/重排、copy-and-paste（重组明文块）",
+    "工具：python 手写 padding oracle，或 `padbuster`（有 oracle 接口时）"
+  ],
+  "lesson": "CBC 可改 IV 控明文、padding oracle 逐字节解密；ECB 可重排块。先识别模式再选攻击。",
+  "applicability": "授权 CTF 中 AES-CBC/ECB 且能改密文/IV、有解密或报错 oracle 的场景。",
+  "status": "curated"
+}

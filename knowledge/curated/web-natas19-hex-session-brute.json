@@ -1,0 +1,33 @@
+{
+  "id": "web-natas19-hex-session-brute",
+  "category": "web-auth",
+  "title": "Natas19 十六进制会话爆破：PHPSESSID=hex(\"<id>-admin\")",
+  "tags": [
+    "web",
+    "natas",
+    "session",
+    "PHPSESSID",
+    "hex",
+    "bin2hex",
+    "爆破"
+  ],
+  "triggers": [
+    "natas19",
+    "bin2hex",
+    "myhex2bin",
+    "maxid",
+    "PHPSESSID",
+    "session id"
+  ],
+  "skill": "auth-session",
+  "budget": 2,
+  "playbook": [
+    "源码：`createID()` 返回 `bin2hex(\"$idnum-$user\")`，`$idnum=rand(1,$maxid)`，`isValidID()` 对 PHPSESSID 做 hex 解码并匹配 `^(?P<id>\\d+)-(?P<name>\\w+)$`——这是 session id 的 hex 编码，不是要解码的 secret",
+    "构造 admin 会话：遍历 id=1..640，`PHPSESSID = hex(\"<id>-admin\")`，带 Basic Auth GET /index.php，命中响应含 `You are an admin`",
+    "在**一个 run_python 脚本**里循环 1..640（Session + timeout 300，约几十秒），打印命中 id 与响应",
+    "不要再去 hex/base64/strrev 解码 32 位十六进制串当 secret；那是会话 ID 的编码"
+  ],
+  "lesson": "natas19 的 session id 是 bin2hex(\"<id>-<user>\")，可直接伪造 admin 会话；遍历 id 拼 hex(\"<id>-admin\") 找到 admin 会话。",
+  "applicability": "授权 CTF/Natas 中 session id 为 bin2hex(\"<id>-<user>\") 且 admin 会话可伪造的题。",
+  "status": "curated"
+}

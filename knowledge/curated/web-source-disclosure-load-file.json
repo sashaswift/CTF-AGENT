@@ -1,0 +1,27 @@
+{
+  "id": "web-source-disclosure-load-file",
+  "title": "有 SQL 回显时优先 load_file 读源码，而不是扫目录",
+  "category": "web-source-disclosure",
+  "tags": ["web", "源码泄露", "source", "load_file", "备份", "phps", "403", "git", "flag.php"],
+  "triggers": [
+    "\\.phps",
+    "403 forbidden",
+    "index\\.php\\.bak",
+    "load_file",
+    "highlight_file",
+    "www\\.zip",
+    "\\.git/head"
+  ],
+  "skill": "source-disclosure",
+  "budget": 4,
+  "playbook": [
+    "先判断入口是否自带源码回显/泄露分支，并记录它显示了哪几行",
+    "若存在 SQL 回显，直接 union select 1,load_file('/var/www/html/index.php'),3# 读源码",
+    "依次尝试 /var/www/html/flag.php、/flag、/flag.txt、/etc/passwd",
+    "load_file 为 NULL 时查 @@secure_file_priv 与 current_user()，再决定是否还能读文件",
+    "只有在既无源码回显也无 SQL 读取能力时，才做目录/备份探测（判据：403 存在 vs 404 不存在）"
+  ],
+  "lesson": "源码泄露题的最快路径不是扫目录，而是利用已有回显直接读文件：union select load_file(...) 一次就能拿到真实登录判定与 flag 位置。目录扫描（.phps 403、备份文件）应作为读文件失败后的兜底；把“403 存在”当成必须深挖的线索常常会耗掉大半预算。",
+  "applicability": "授权靶场中的 Web 源码泄露/文件读取题；需要目标数据库账号具备 FILE 权限，且 secure_file_priv 未限制读取目录。",
+  "status": "curated"
+}

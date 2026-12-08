@@ -1,0 +1,25 @@
+{
+  "id": "crypto-hash-length-extension",
+  "title": "哈希：MD5/SHA-1 长度扩展攻击",
+  "category": "crypto-symmetric",
+  "tags": ["crypto", "hash", "md5", "sha1", "长度扩展", "length extension", "secret+message"],
+  "triggers": [
+    "长度扩展",
+    "length extension",
+    "md5\\(.*secret",
+    "sha1\\(.*secret",
+    "hash.*长度"
+  ],
+  "skill": "crypto-basic",
+  "budget": 4,
+  "playbook": [
+    "条件：`hash(secret + message)` 且知道 hash 结果与 len(secret) ⇒ 可伪造 `hash(secret + message + padding + suffix)`",
+    "补 padding：按 MD5/SHA-1 规则补 0x80 + 长度（64/72 字节块）",
+    "用 `hashpump`/`hash_extender` 生成新的 message 和 hash",
+    "伪造后把 suffix 拼到 message 后面提交验证",
+    "先确认 len(secret)（爆破常见长度），结果 hash 可验证"
+  ],
+  "lesson": "`hash(secret||msg)` 且 secret 未知但长度可知时，长度扩展可伪造任意后缀而不需要 secret。",
+  "applicability": "授权 CTF 中签名用 `hash(secret||message)` 的场景。",
+  "status": "curated"
+}

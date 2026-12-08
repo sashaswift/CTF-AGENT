@@ -1,0 +1,389 @@
+{
+  "id": "14c5314715b9820d28d8",
+  "title": "运行复盘：Natas 口令在源码/目录/robots/Referer",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：Natas 口令在源码/目录/robots/Referer",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-01T14:06:08.279761+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261201_220605.json",
+      "evidence": [
+        {
+          "step": 1,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "42a7ee1a08c9fa0fdb1a6b7c2a741145484801605e21d3f0f7ebc8c591b1f4fe"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261201_220618.json",
+      "evidence": [
+        {
+          "step": 1,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "4cb6bd41496127705893af06783261088c2d68d9e0cb32a0d80210429e7885d2"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261201_220630.json",
+      "evidence": [
+        {
+          "step": 1,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "3784242502792093122ee1b8a658dac4d959e2a2db5a005a002269ffb423dc99"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261201_222854.json",
+      "evidence": [
+        {
+          "step": 1,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "ce45878eaf21bf51932c3a2e579d68492e68c31e6f03b72c7e0e453825747cd6"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261201_225045.json",
+      "evidence": [
+        {
+          "step": 1,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "a1aa4b2a249e1d06402ad9d536b778325f754d56b3c0fd4311cb539dcd78f473"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261202_000327.json",
+      "evidence": [
+        {
+          "step": 1,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "4275f5dc60b1f477afa76c05b2b1e9f5b663849562750abc188cb9db6127b9a1"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261202_001626.json",
+      "evidence": [
+        {
+          "step": 1,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "4275f5dc60b1f477afa76c05b2b1e9f5b663849562750abc188cb9db6127b9a1"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261202_002834.json",
+      "evidence": [
+        {
+          "step": 1,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "2cfa387bb5459775fb60d97217f60d2479ee1902d39d352fa5f30f8687b0effc"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261202_003633.json",
+      "evidence": [
+        {
+          "step": 1,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "49065740ff0ebdb500240bfd6dca4a080b9b8ee8aec931190185c9c73e74c0cb"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261202_003721.json",
+      "evidence": [
+        {
+          "step": 1,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "87fa244943dd4cc9d4897140e25796367c4676cdefaed9a53b90fb2c3550e8f3"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261202_003851.json",
+      "evidence": [
+        {
+          "step": 1,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "3e598c36a672ce96cd9c312cd6a104625f03345deba495773831e3cdd599f710"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261202_012430.json",
+      "evidence": [
+        {
+          "step": 1,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "c1f453dff5e42ad012ec291a8b10a9af54248e4088705df72b7384aaf9610e1e"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261202_013925.json",
+      "evidence": [
+        {
+          "step": 1,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "f80254f11bedb10be442635444cc4d6f54a3d392b20f07ae314826480a4ffbe5"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261202_014456.json",
+      "evidence": [
+        {
+          "step": 1,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "2eb6975cb088eb53af4053c8f9aca9df247fb884afc7703b4a8ae2680fc880a3"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261202_093548.json",
+      "evidence": [
+        {
+          "step": 1,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "977bf61a68e13dea1723a78b04ce9db4fde8436d3e97cd4b2878d6db9b0ab197"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261202_093728.json",
+      "evidence": [
+        {
+          "step": 1,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "977bf61a68e13dea1723a78b04ce9db4fde8436d3e97cd4b2878d6db9b0ab197"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261202_164846.json",
+      "evidence": [
+        {
+          "step": 1,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "c92b7f8ae0633223af2f9a54ade5d51dd0f1a62a6c4fdd1a35f67e3fce57b70f"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261206_154155.json",
+      "evidence": [
+        {
+          "step": 1,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "ef983e6faf60645f5b7cb23b7a9d9e53c1a0d627e14a19eea47cfb81d2efd57c"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261207_194701.json",
+      "evidence": [
+        {
+          "step": 1,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "a3d504198fa678443cfdf9cd851f42f3b0a5d3f7b074e23d493b933367cd0628"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261207_194854.json",
+      "evidence": [
+        {
+          "step": 1,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "4b465388c3fc2a9c2b2123dad60ab71f28dc7a5801660d331b9315977638cb2f"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261207_195246.json",
+      "evidence": [
+        {
+          "step": 1,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "149003c48f67186ded45bb891e9f2b9a126c4415e8f9b2111c34a26ef3e22d87"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261207_195951.json",
+      "evidence": [
+        {
+          "step": 1,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "d0b51d48c733b4e2d038aa6c066fbf8f39678c0534149c8151fed38254e40479"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261207_200922.json",
+      "evidence": [
+        {
+          "step": 1,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "16ef6a241fecfe3412903f3ff0e7c1a9887f8af41e8b3da6d0cd0fd3b5a48982"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261207_201526.json",
+      "evidence": [
+        {
+          "step": 1,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "3d074f7852f377c38fc35e75bc634c7c4a9d981a6f419451354413e0d38857b9"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261207_202713.json",
+      "evidence": [
+        {
+          "step": 1,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "074a70a65eb3b0df77ae09f9b3fff2194d8d4ab06ddf255f500e46ccfa92ef1b"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261207_211445.json",
+      "evidence": [
+        {
+          "step": 1,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "37f54c2dd17347d865dcece6f795fe5ad1876b1dbf5e69cce2bca7c4b6d88674"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261207_211558.json",
+      "evidence": [
+        {
+          "step": 1,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "ac13937c2ae3970120496e3e2471c08c299d8ada48f1e48ae21c82d9bb228feb"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261207_211859.json",
+      "evidence": [
+        {
+          "step": 1,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "5080c666f71e61631d602b1eb3599282af9a12b02604318b2c75ac5d72d9d32c"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261207_212044.json",
+      "evidence": [
+        {
+          "step": 1,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "320be03191839fc052c21859d6f21e3da48f1f2638c1b6078c892597155ebae2"
+        }
+      ]
+    }
+  ]
+}

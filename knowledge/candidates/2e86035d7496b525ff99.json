@@ -1,0 +1,25 @@
+{
+  "id": "2e86035d7496b525ff99",
+  "title": "运行复盘：使用双引号闭合符可能触发不同的 oracle 反馈",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：使用双引号闭合符可能触发不同的 oracle 反馈",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-27T06:46:31.029384+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261127_142508.json",
+      "evidence": [
+        {
+          "step": 38,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "4ef0c28dd65fd4e23f8c29874337e24f4d0d653552e6e6bfa9d15c7f54a0fdb0"
+        }
+      ]
+    }
+  ]
+}

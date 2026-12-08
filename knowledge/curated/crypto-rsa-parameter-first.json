@@ -1,0 +1,26 @@
+{
+  "id": "crypto-rsa-parameter-first",
+  "title": "RSA：先看参数形状再选攻击，不要一上来就分解大数",
+  "category": "crypto",
+  "tags": ["crypto", "rsa", "small-e", "crt", "wiener", "共模", "因式分解"],
+  "triggers": [
+    "\\brsa\\b",
+    "\\be\\s*=\\s*3\\b",
+    "\\bn\\s*=\\s*\\d{10,}",
+    "pow\\(.*,\\s*e,\\s*n\\)",
+    "公钥",
+    "ciphertext"
+  ],
+  "skill": "crypto-rsa-basic",
+  "budget": 5,
+  "playbook": [
+    "列出已知量（n,e,c,p,q,phi,d）与是否有多组密文/多个模数",
+    "e 很小且明文短 → 直接 iroot(c,e)，先验证 iroot 返回 True",
+    "同一明文多模数 → CRT 后开方；共模不同 e → 扩展欧几里得",
+    "n 可分解（小因子/factordb/共用 p）→ 求 d 解密；d 很小 → Wiener",
+    "解出整数后 long_to_bytes 并去掉 padding，再判断是否需要 base64/hex 解码"
+  ],
+  "lesson": "RSA 题的步数取决于“先读参数”还是“先写脚本”。看到很小 e 就直接尝试整数开方；多个模数优先 CRT；只有 n 无法分解时才考虑格方法。每次开方都要检查 iroot 的精确性标志，否则会把错误明文当成结果继续往下处理。",
+  "applicability": "授权靶场中给出 n/e/c 或 pem 的 RSA 题；不适用于需要 Coppersmith 格攻击的复杂变体。",
+  "status": "curated"
+}

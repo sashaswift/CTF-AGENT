@@ -1,0 +1,25 @@
+{
+  "id": "5b496eb16cbf9981b0e9",
+  "title": "运行复盘：尝试构造联合查询读取数据库内容",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：尝试构造联合查询读取数据库内容",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-07T07:41:49.780727+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261207_153352.json",
+      "evidence": [
+        {
+          "step": 20,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "9a3ba09dbd42ebc5d7c9c577ea1fb65c7a6202590584378d206d2e88d88a482b"
+        }
+      ]
+    }
+  ]
+}

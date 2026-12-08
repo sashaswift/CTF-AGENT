@@ -1,0 +1,25 @@
+{
+  "id": "9fba97f9bd02712dc38b",
+  "title": "运行复盘：base64 解码后的内容可能需要反转（strrev）处理才能得到明文密码",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：base64 解码后的内容可能需要反转（strrev）处理才能得到明文密码",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-06T09:10:57.028739+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261206_165621.json",
+      "evidence": [
+        {
+          "step": 20,
+          "action": "run_python",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "92ccdae63a63141089909d1de8a29138b69b671a236b1cf4b257669cc9a55795"
+        }
+      ]
+    }
+  ]
+}

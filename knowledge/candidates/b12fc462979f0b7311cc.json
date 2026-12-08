@@ -1,0 +1,25 @@
+{
+  "id": "b12fc462979f0b7311cc",
+  "title": "运行复盘：step6 输出即为 flag.php 真实内容",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：step6 输出即为 flag.php 真实内容",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-18T04:00:20.598271+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261118_115938.json",
+      "evidence": [
+        {
+          "step": 7,
+          "action": "submit_flag",
+          "ok": true,
+          "status": null,
+          "exit_code": null,
+          "observation_sha256": "67e76a4716fa03a1a192702dd8be9a14d4c8590f042f798510bfa2e0e52dfd32"
+        }
+      ]
+    }
+  ]
+}

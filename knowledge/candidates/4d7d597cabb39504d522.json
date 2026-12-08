@@ -1,0 +1,25 @@
+{
+  "id": "4d7d597cabb39504d522",
+  "title": "运行复盘：页面源码可能包含隐藏的敏感信息或下一关口令",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：页面源码可能包含隐藏的敏感信息或下一关口令",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-01T15:59:09.684166+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261201_234330.json",
+      "evidence": [
+        {
+          "step": 25,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "bb758760cfbd1918af2134a3a9d9a3fbacc97814b1e7afd13dc3d19a73ed1ae5"
+        }
+      ]
+    }
+  ]
+}

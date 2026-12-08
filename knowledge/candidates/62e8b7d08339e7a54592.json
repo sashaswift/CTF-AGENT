@@ -1,0 +1,25 @@
+{
+  "id": "62e8b7d08339e7a54592",
+  "title": "运行复盘：调整UNION查询结构以绕过过滤器",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：调整UNION查询结构以绕过过滤器",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-01T17:38:53.786259+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261202_012528.json",
+      "evidence": [
+        {
+          "step": 20,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "126186ca092463433a4a2ab9a004fb390062337ac36055c12da8083afd4304e2"
+        }
+      ]
+    }
+  ]
+}

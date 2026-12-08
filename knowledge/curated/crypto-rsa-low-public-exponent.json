@@ -1,0 +1,33 @@
+{
+  "id": "crypto-rsa-low-public-exponent",
+  "title": "RSA：小公钥指数 e 直接开方（m^e < n）",
+  "category": "crypto-rsa",
+  "tags": [
+    "crypto",
+    "rsa",
+    "小指数",
+    "e=3",
+    "开方",
+    "cube root",
+    "明文"
+  ],
+  "triggers": [
+    "rsa",
+    "e\\s*=\\s*3",
+    "e=5",
+    "小指数",
+    "cube root",
+    "低加密指数"
+  ],
+  "skill": "crypto-rsa-basic",
+  "budget": 3,
+  "playbook": [
+    "若 c = m^e 且 m^e < n，直接对 c 开 e 次方得 m（整数根）",
+    "c 是整次幂：`gmp.root(c, e)` / `iroot`，注意 c 可能补了少量填充",
+    "若 m^e 略大于 n，用 Coppersmith 小根（`small_roots`/low exponent）",
+    "先对比位数：c 的 bit 长度 ≈ n/e 则直接开方可行"
+  ],
+  "lesson": "e 很小（3/5）且 m^e < n 时，直接整数开方即可解密，是最快路径。",
+  "applicability": "授权 CTF 中 RSA 明文经小指数加密、m^e < n 的场景。",
+  "status": "curated"
+}

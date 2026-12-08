@@ -1,0 +1,27 @@
+{
+  "id": "web-phar-deserialization",
+  "title": "反序列化：phar:// 触发与魔术方法链",
+  "category": "web-deserialization",
+  "tags": ["web", "反序列化", "unserialize", "phar", "__destruct", "__wakeup", "魔术方法", "gadget"],
+  "triggers": [
+    "unserialize",
+    "phar://",
+    "__destruct",
+    "__wakeup",
+    "反序列化",
+    "魔术方法",
+    "serialize"
+  ],
+  "skill": "deserialization",
+  "budget": 5,
+  "playbook": [
+    "找反序列化入口：源码 `unserialize($_GET/$_POST/...值)`，或文件操作可用 `phar://` 触发反序列化",
+    "构造序列化 payload：`O:<类名长度>:<类名>:<属性数>:{...}`，属性含类型（s 字符串/i 整数）",
+    "利用魔术方法：`__wakeup`/`__destruct` 里若有危险调用（eval/system/文件读/写）就触发；gadget 链跨多个类",
+    "phar://：`phar://uploads/xxx.phar` 触发；或 `zip://`、`compress.zlib://` 变体",
+    "属性类型：private/protected 属性序列化名含 `\\0类名\\0` 前缀，写 payload 时注意"
+  ],
+  "lesson": "反序列化核心是找 gadget（__destruct/__wakeup/__call 里的危险操作）构造序列化链；文件操作配合 phar:// 也能触发。",
+  "applicability": "授权 CTF 中存在 serialize/unserialize、phar、对象恢复或不安全解码的场景。",
+  "status": "curated"
+}

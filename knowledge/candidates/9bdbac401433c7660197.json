@@ -1,0 +1,25 @@
+{
+  "id": "9bdbac401433c7660197",
+  "title": "运行复盘：文件内容可能需要直接ROT13转换而不进行URL解码",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：文件内容可能需要直接ROT13转换而不进行URL解码",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-06T13:26:48.730328+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261206_211222.json",
+      "evidence": [
+        {
+          "step": 18,
+          "action": "run_python",
+          "ok": false,
+          "status": null,
+          "exit_code": 1,
+          "observation_sha256": "2972087b966098162a8b11750b0767d76f5028e7339817d50f701f2ce36ba678"
+        }
+      ]
+    }
+  ]
+}

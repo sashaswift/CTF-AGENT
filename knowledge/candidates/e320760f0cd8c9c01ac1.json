@@ -1,0 +1,25 @@
+{
+  "id": "e320760f0cd8c9c01ac1",
+  "title": "运行复盘：绕过黑名单过滤并获取用户表数据",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：绕过黑名单过滤并获取用户表数据",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-01T15:41:13.506123+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261201_231815.json",
+      "evidence": [
+        {
+          "step": 25,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "eaf218669c7602b0f1a77aab4f8d44ca743b6691594d5949bfce2dae34377ba6"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "web-natas23-iloveyou-passwd",
+  "category": "web-sql",
+  "title": "Natas23：passwd=11iloveyou 绕过 strstr(iloveyou) && >10",
+  "tags": [
+    "web",
+    "natas",
+    "passwd",
+    "iloveyou",
+    "strstr",
+    "php",
+    "字符串比较"
+  ],
+  "triggers": [
+    "natas23",
+    "iloveyou",
+    "strstr",
+    "passwd"
+  ],
+  "skill": "sql-injection",
+  "budget": 2,
+  "playbook": [
+    "源码：`if(strstr($passwd,\"iloveyou\") && ($passwd > 10))` 才打印 natas24 口令——不是 SQL，是 PHP 字符串比较",
+    "传 `passwd=11iloveyou`：`strstr` 命中 iloveyou，PHP 字符串转数字 11 > 10 为真，同时满足两个条件",
+    "在**一个 run_python 脚本**里 GET `/?passwd=11iloveyou`，正则取 32 位口令；不要再用 SQL/union/sqlmap"
+  ],
+  "lesson": "natas23 用 strstr + 数字比较控制 passwd；11iloveyou 同时满足含子串与数值>10。",
+  "applicability": "授权 CTF/Natas 中 passwd 用 strstr 与 > 数值比较的题。",
+  "status": "curated"
+}

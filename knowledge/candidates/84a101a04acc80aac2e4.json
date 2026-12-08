@@ -1,0 +1,25 @@
+{
+  "id": "84a101a04acc80aac2e4",
+  "title": "运行复盘：通过堆叠查询获取数据库信息",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：通过堆叠查询获取数据库信息",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-08T16:04:11.118914+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261208_235823.json",
+      "evidence": [
+        {
+          "step": 17,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "bff1e94f3a83ae5bf6832c21c468d70f1646d49e74cf9073de7867f14105d511"
+        }
+      ]
+    }
+  ]
+}

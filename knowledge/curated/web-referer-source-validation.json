@@ -1,0 +1,28 @@
+{
+  "id": "web-referer-source-validation",
+  "title": "来源/Referer 校验：页面要求从指定地址来 → 设 Referer 头伪造来源",
+  "category": "web-auth",
+  "tags": ["web", "referer", "来源", "来源校验", "come from", "from only", "natas", "访问来源"],
+  "triggers": [
+    "referer",
+    "来源",
+    "come from",
+    "came from",
+    "from only",
+    "authorized users should come",
+    "访问来源",
+    "来源校验",
+    "from\\s*http"
+  ],
+  "skill": "auth-session",
+  "budget": 3,
+  "playbook": [
+    "页面提示「只允许从某来源访问 / came from / 来源 X」时，是 Referer 来源校验：给请求加 Referer 头（值为提示的地址）后重发",
+    "Referer 头就是「我从哪来」的伪造字段：把提示里的地址填进 Referer 即可通过",
+    "若仍拦截，可再试改 X-Forwarded-For / Origin / 或清空 Referer 对比响应差异确认是否靠它判定",
+    "natas 这类关卡：带 Basic Auth 同时设 Referer，通常在页面正文直接给下一关口令"
+  ],
+  "lesson": "看到「只能从某地址来 / 来源校验」就设 Referer 头为该地址重发——这是 Referer 伪造，最简单且常直接放行给口令。",
+  "applicability": "授权 CTF/Natas 中页面提示来源校验 / come from / referer 时使用。",
+  "status": "curated"
+}

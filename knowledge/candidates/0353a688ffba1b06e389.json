@@ -1,0 +1,25 @@
+{
+  "id": "0353a688ffba1b06e389",
+  "title": "运行复盘：尝试读取 /var/lib/mysql-files/flag.txt 文件",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：尝试读取 /var/lib/mysql-files/flag.txt 文件",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-27T11:52:49.366495+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261127_193727.json",
+      "evidence": [
+        {
+          "step": 28,
+          "action": "http_request",
+          "ok": false,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "f3e7d8c920b7729fa33e694c307549cc2eb3bbf683ca651e0e7ac44b66d9fbb5"
+        }
+      ]
+    }
+  ]
+}

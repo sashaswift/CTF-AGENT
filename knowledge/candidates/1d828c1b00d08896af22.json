@@ -1,0 +1,25 @@
+{
+  "id": "1d828c1b00d08896af22",
+  "title": "运行复盘：source.php 暴露了源码线索，可能包含 whitelist+include 或 flag 文件名信息",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：source.php 暴露了源码线索，可能包含 whitelist+include 或 flag 文件名信息",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-06T14:57:54.957601+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261206_225304.json",
+      "evidence": [
+        {
+          "step": 20,
+          "action": "http_request",
+          "ok": true,
+          "status": 404,
+          "exit_code": 0,
+          "observation_sha256": "c76ffa096a3cfbad440d29cabb16e96e036505e2aed68f8fb81ecad99984f207"
+        }
+      ]
+    }
+  ]
+}

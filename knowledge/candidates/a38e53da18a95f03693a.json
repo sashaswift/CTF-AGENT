@@ -1,0 +1,25 @@
+{
+  "id": "a38e53da18a95f03693a",
+  "title": "运行复盘：确认真实处理端点及表单字段名",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：确认真实处理端点及表单字段名",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-01T09:15:02.640306+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261201_164222.json",
+      "evidence": [
+        {
+          "step": 29,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "152d041710e5f9aff4d8fba25a54089ae2f38ee621da8a8f0828fda703394f5f"
+        }
+      ]
+    }
+  ]
+}

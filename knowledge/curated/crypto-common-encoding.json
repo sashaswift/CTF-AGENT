@@ -1,0 +1,30 @@
+{
+  "id": "crypto-common-encoding",
+  "title": "编码：base64/hex/rot13/url 多层嵌套识别与逐层解码",
+  "category": "crypto-symmetric",
+  "tags": ["crypto", "base64", "hex", "rot13", "url", "编码", "多层", "解码", "凯撒"],
+  "triggers": [
+    "base64",
+    "hex",
+    "rot13",
+    "凯撒",
+    "url\\s*编码",
+    "多层编码",
+    "\\x00\\x01",
+    "编码.*解码",
+    "synt\\{",
+    "[a-z]{4,}\\{[a-z0-9\\-]{4,}\\}"
+  ],
+  "skill": "crypto-basic",
+  "budget": 4,
+  "playbook": [
+    "先识别：base64（A-Za-z0-9+/= 尾部 =）、hex（全 0-9a-f 偶数长）、url（%xx）、rot13/凯撒（字母平移）",
+    "多层嵌套：反复解 base64/hex 直到可读；用 `base64 -d`/python `b64decode`、`bytes.fromhex`",
+    "rot13/凯撒：字母频率或已知词判断，试 0-25 平移/rot13",
+    "hex 可能是字节密文：解成 bytes 再当文件/文本处理",
+    "判别点：解一层后是 ASCII 可读就停，是新的编码就继续"
+  ],
+  "lesson": "多层编码先识别类型逐层解，解到可读即停；base64 看 = 尾、hex 看 0-9a-f、url 看 %xx。",
+  "applicability": "授权 CTF 中的编码识别与多层解码场景。",
+  "status": "curated"
+}

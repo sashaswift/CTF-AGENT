@@ -1,0 +1,38 @@
+{
+  "id": "f0562d253d8db0c7ed81",
+  "title": "运行复盘：过滤只挡 ;|&`'\"，$() 内可用换行 if 构造布尔 oracle",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：过滤只挡 ;|&`'\"，$() 内可用换行 if 构造布尔 oracle",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-05T07:44:18.848306+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261205_154302.json",
+      "evidence": [
+        {
+          "step": 2,
+          "action": "run_python",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "d6bbb9f852c93c7d467114cf38bf54dfb67142fa44093facfe4dd0ce5c8bff36"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261207_221341.json",
+      "evidence": [
+        {
+          "step": 2,
+          "action": "run_python",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "d6bbb9f852c93c7d467114cf38bf54dfb67142fa44093facfe4dd0ce5c8bff36"
+        }
+      ]
+    }
+  ]
+}

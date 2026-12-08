@@ -1,0 +1,25 @@
+{
+  "id": "7e4126b25cb3bfdae88e",
+  "title": "运行复盘：password参数中使用反引号包裹字段名以绕过过滤",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：password参数中使用反引号包裹字段名以绕过过滤",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-01T13:54:52.220655+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261201_212141.json",
+      "evidence": [
+        {
+          "step": 30,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "73e2e1f11b1245aa13992cb5f59b037df7431efe991f50019ca864cefd839ed0"
+        }
+      ]
+    }
+  ]
+}

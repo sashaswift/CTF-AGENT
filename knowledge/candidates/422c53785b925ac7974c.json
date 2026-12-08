@@ -1,0 +1,25 @@
+{
+  "id": "422c53785b925ac7974c",
+  "title": "运行复盘：绕过黑名单过滤器，使用空格替换为 /**/ 分隔符",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：绕过黑名单过滤器，使用空格替换为 /**/ 分隔符",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-05T11:57:11.045698+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261205_195016.json",
+      "evidence": [
+        {
+          "step": 19,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "5c27cbea089da401af7a50a5cae58965dde204988f7fa352810db979f23ebf00"
+        }
+      ]
+    }
+  ]
+}

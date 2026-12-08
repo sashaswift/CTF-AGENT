@@ -1,0 +1,51 @@
+{
+  "id": "97a8794ee9613c853720",
+  "title": "运行复盘：隐藏 filename 决定保存扩展名，可上传 .php 并执行",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：隐藏 filename 决定保存扩展名，可上传 .php 并执行",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-02T08:14:58.634299+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261202_161448.json",
+      "evidence": [
+        {
+          "step": 2,
+          "action": "run_python",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "94a84750b3af5509e56a26beee378c973f872d72987a3c362de89dfa5a1b970f"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261202_161723.json",
+      "evidence": [
+        {
+          "step": 2,
+          "action": "run_python",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "fef053580d6a0faf46893ee5964c0c298a0adbddc579d17686e76c0869aa53a4"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261207_214937.json",
+      "evidence": [
+        {
+          "step": 2,
+          "action": "run_python",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "c91f5d14c74487a6b49ea333a486c6a92c1015cf33bcf3c04f3a17d14b4209a0"
+        }
+      ]
+    }
+  ]
+}

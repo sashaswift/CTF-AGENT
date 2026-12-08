@@ -1,0 +1,25 @@
+{
+  "id": "sql-stacked-multi-query-enumerate",
+  "title": "SQL 注入：multi_query/堆叠查询 → 分号枚举表名（select 被过滤时的出路）",
+  "category": "web-sql",
+  "tags": ["sql", "sqli", "堆叠", "multi_query", "分号", "show tables", "show databases", "describe", "select被过滤", "MariaDB"],
+  "triggers": [
+    "multi_query",
+    "堆叠",
+    "show\\s+tables",
+    ";\\s*show\\s+",
+    "preg_match\\(\"/select\\|.*\\./i\"",
+    "MariaDB"
+  ],
+  "skill": "sql-injection",
+  "budget": 6,
+  "playbook": [
+    "若注入点支持堆叠查询（语句用 `;` 分隔仍能执行，应用回显后续结果集）：先 `1'; show tables;#` 和 `1'; show databases;#` 枚举库表（show/describe 不受 select 过滤限制）",
+    "用 `1'; describe <表名>;#` 看列结构，定位哪个表/列装 flag",
+    "读表数据通常仍需要 `select`；若过滤封死了 select（MariaDB 注释拆分 sel/**/ect 无效），就改用 boolean blind（and/or）逐位提，或 load_file 读文件、into outfile 写文件",
+    "`union select` 若被 select 过滤直接放弃，不要死磕；优先堆叠 + show 枚举"
+  ],
+  "lesson": "当过滤封死 select/where 时，union-select 是死路。若后端用 multi_query 且回显多结果集，堆叠查询 + show tables/show databases/describe 是最快枚举手段（这些语句不触发 select 过滤）。拿到表名后再决定用 boolean blind 还是 load_file 提数据。",
+  "applicability": "授权 SQL 注入题中，注入点支持堆叠查询（分号多语句），或已知后端 multi_query，且 select 被 preg_match 过滤的场景。",
+  "status": "curated"
+}

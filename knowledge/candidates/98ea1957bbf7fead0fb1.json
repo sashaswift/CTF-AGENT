@@ -1,0 +1,25 @@
+{
+  "id": "98ea1957bbf7fead0fb1",
+  "title": "运行复盘：直接发送 cat=dog 参数触发回显",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：直接发送 cat=dog 参数触发回显",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-29T11:07:33.101675+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261129_190715.json",
+      "evidence": [
+        {
+          "step": 2,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "5ce5c7ec84db401f5cf5e5af028143b3392184bf77615656bbdb2c0bc8ccf3fe"
+        }
+      ]
+    }
+  ]
+}

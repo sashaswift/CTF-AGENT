@@ -1,0 +1,38 @@
+{
+  "id": "29d7fea6565a964aa686",
+  "title": "运行复盘：varchar(64) 截断 + 尾随空格比较可绕过，dumpData(trim) 返回 natas28 行",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：varchar(64) 截断 + 尾随空格比较可绕过，dumpData(trim) 返回 natas28 行",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-06T11:53:03.435234+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261206_195253.json",
+      "evidence": [
+        {
+          "step": 2,
+          "action": "run_python",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "eda7403ab7f2c325653881e5c3db7eaf9450c6de9e9e1be2fc2eeb6e396ce4a4"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261207_231713.json",
+      "evidence": [
+        {
+          "step": 2,
+          "action": "run_python",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "eda7403ab7f2c325653881e5c3db7eaf9450c6de9e9e1be2fc2eeb6e396ce4a4"
+        }
+      ]
+    }
+  ]
+}

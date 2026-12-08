@@ -1,0 +1,35 @@
+{
+  "namespace": "web",
+  "rules": [
+    {
+      "id": "search-box-command-injection",
+      "pattern": "<form[^>]*method=\"[^\"]*\"[^>]*>.*?name=\"([^\"]+)\"|needle|search|grep",
+      "hint": "存在搜索/输入框：若后端拼命令（grep/dictionary），试命令注入（;cat /etc/passwd 或 ;cat 密码文件）"
+    },
+    {
+      "id": "file-inclusion-param",
+      "pattern": "\\?page=|\\?file=|include\\s*['\"]|readfile|require_once",
+      "hint": "存在文件包含参数（page/file/include）：试 LFI 读源码（php://filter）或读密码文件（路径穿越）"
+    },
+    {
+      "id": "upload-form",
+      "pattern": "<input[^>]*type=\"file\"|enctype=\"multipart/form-data\"|upload",
+      "hint": "存在上传入口：试上传 PHP webshell / 改扩展名绕过，再访问访问它执行"
+    },
+    {
+      "id": "login-form-cred",
+      "pattern": "<form[^>]*action=\"([^\"]+)\"[^>]*>|username|password",
+      "hint": "存在登录表单：POST 到 form action，试默认/注入凭据或 JWT"
+    },
+    {
+      "id": "cookie-session",
+      "pattern": "PHPSESSID|Set-Cookie|not logged in|session",
+      "hint": "涉及 cookie/会话：改 cookie 值试越权 / 会话固定 / PHP session 注入"
+    },
+    {
+      "id": "html-source-hint",
+      "pattern": "<!--.*(?:flag|password|secret|key)|view-source|index-source",
+      "hint": "HTML 注释/源码泄露：找注释里的口令/hint，或读源码找隐藏逻辑"
+    }
+  ]
+}

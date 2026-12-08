@@ -42,11 +42,12 @@ class SshExecutor(BaseExecutor):
             completed = subprocess.run(
                 cmd,
                 capture_output=True,
-                text=True,
+                encoding="utf-8",
+                errors="replace",
                 timeout=timeout or self.default_timeout,
                 check=False,
             )
-            return CommandResult(completed.returncode, completed.stdout, completed.stderr)
+            return CommandResult(completed.returncode, completed.stdout or "", completed.stderr or "")
         except subprocess.TimeoutExpired as exc:
             stdout = exc.stdout or ""
             stderr = exc.stderr or ""

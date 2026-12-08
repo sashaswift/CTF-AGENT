@@ -1,0 +1,25 @@
+{
+  "id": "330ab7d784bad851ce44",
+  "title": "运行复盘：使用双重编码和路径拆分绕过白名单检查，读取 hint.php 的内容。",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：使用双重编码和路径拆分绕过白名单检查，读取 hint.php 的内容。",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-25T02:28:45.171302+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261125_101849.json",
+      "evidence": [
+        {
+          "step": 22,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "672d238d748424c588f4029427c4524c48257d838a488f30238ba3db1894f584"
+        }
+      ]
+    }
+  ]
+}

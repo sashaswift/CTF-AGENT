@@ -1,0 +1,38 @@
+{
+  "id": "66775f2c0b495985a0d7",
+  "title": "运行复盘：strcmp(array, string) 返回 null，!null==true 绕过",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：strcmp(array, string) 返回 null，!null==true 绕过",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-06T08:50:09.491453+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261206_165000.json",
+      "evidence": [
+        {
+          "step": 3,
+          "action": "run_python",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "dd7f69b474989d350ebb44da0fc8ebde4be4f5e9ebbf66662d2cc6134a4c7546"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261207_224438.json",
+      "evidence": [
+        {
+          "step": 3,
+          "action": "run_python",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "dd7f69b474989d350ebb44da0fc8ebde4be4f5e9ebbf66662d2cc6134a4c7546"
+        }
+      ]
+    }
+  ]
+}

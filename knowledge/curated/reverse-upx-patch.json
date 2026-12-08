@@ -1,0 +1,39 @@
+{
+  "id": "reverse-upx-patch",
+  "title": "逆向：UPX 脱壳、补丁 JZ/JNZ 绕过校验",
+  "category": "reverse-static",
+  "tags": [
+    "reverse",
+    "upx",
+    "脱壳",
+    "补丁",
+    "jnz",
+    "jz",
+    "patch",
+    "crackme",
+    "字符串"
+  ],
+  "triggers": [
+    "upx",
+    "crackme",
+    "补丁",
+    "\\bjnz\\b",
+    "\\bjz\\b",
+    "脱壳",
+    "patch.*绕过",
+    "输入校验"
+  ],
+  "skill": "reverse-static-basic",
+  "budget": 4,
+  "playbook": [
+    "先 `file`/`checksec`/`strings` 看是否 UPX 加壳、是否明文存 key/flag",
+    "UPX：`upx -d` 脱壳；失败试 `upx -d -f` 或手动 OEP",
+    "找校验分支：`strings` 找“错误/正确”提示定位比较点，`objdump -d`/IDA 看 jnz/jz",
+    "补丁绕过：把 `jnz <fail>` 改成 `jmp`/`nop`（`\\x75`→`\\xeb`，`\\x74`→`\\x90`），用 `dd`/`python` 改字节",
+    "异或/RC4 混淆：先识别 key 再本地解，或 patch 输出点",
+    "改完验证：`strings` 里 flag 是否明文出现"
+  ],
+  "lesson": "静态逆向先 strings 找 flag/提示，UPX 先脱壳，校验分支用补丁改 jnz/jz 绕过。",
+  "applicability": "授权 CTF 逆向/ CrackMe 类的静态分析与补丁场景。",
+  "status": "curated"
+}

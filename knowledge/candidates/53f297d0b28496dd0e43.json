@@ -1,0 +1,25 @@
+{
+  "id": "53f297d0b28496dd0e43",
+  "title": "运行复盘：使用反引号包裹命令以绕过过滤器",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：使用反引号包裹命令以绕过过滤器",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-28T12:46:11.583342+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261128_203108.json",
+      "evidence": [
+        {
+          "step": 30,
+          "action": "http_request",
+          "ok": true,
+          "status": 404,
+          "exit_code": 0,
+          "observation_sha256": "2b244bb0d126612f4129ddca1e8df5a36380c41b32f44e219e3507abd1d80489"
+        }
+      ]
+    }
+  ]
+}

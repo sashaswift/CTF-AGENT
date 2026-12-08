@@ -1,0 +1,25 @@
+{
+  "id": "ad2bc74123fb02680a2e",
+  "title": "运行复盘：使用 sqlmap 检测注入点并自动处理过滤规则",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：使用 sqlmap 检测注入点并自动处理过滤规则",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-28T11:56:55.333940+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261128_193336.json",
+      "evidence": [
+        {
+          "step": 30,
+          "action": "sqlmap_check",
+          "ok": true,
+          "status": null,
+          "exit_code": null,
+          "observation_sha256": "bda5995dbeb52ff27688dc336538d7cd82c9986d4af8cc0ec5bce2f2d7cc0563"
+        }
+      ]
+    }
+  ]
+}

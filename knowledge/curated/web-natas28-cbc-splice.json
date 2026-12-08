@@ -1,0 +1,32 @@
+{
+  "id": "web-natas28-cbc-splice",
+  "category": "web-crypto",
+  "title": "Natas28：AES-CBC 加密 query，块拼接绕过转义 UNION SELECT 读 natas29",
+  "tags": [
+    "web",
+    "natas",
+    "AES-CBC",
+    "块拼接",
+    "block splice",
+    "addslashes",
+    "UNION"
+  ],
+  "triggers": [
+    "natas28",
+    "search.php",
+    "name=\"query\"",
+    "Whack Computer Joke Database",
+    "out of sauce"
+  ],
+  "skill": "chosen-ciphertext-bitflip",
+  "budget": 2,
+  "playbook": [
+    "query 被 AES-CBC 加密（POST 明文 -> 302 到 search.php?query=<base64 密文>，解密后执行 SQL）；引号被 addslashes 转义，直接注入无效",
+    "模板是 `SELECT text from jokes where text LIKE '%<query>%'`；输入 9 个 a 后紧接模板的 `%`（可逐字符用块扩展验证）",
+    "用**块拼接**：`injection = 'a'*9 + \"' UNION SELECT password from users; #\"`（引号被转义成 \\' 产生位移）；取占位 `a*10` 密文的前 3 块 + 注入密文第 3 块起的若干块 + 占位尾部拼成新密文",
+    "GET `search.php?query=<新密文>` 即执行 UNION，响应含 natas29 口令；不要用直接引号注入"
+  ],
+  "lesson": "natas28 的 AES-CBC 加密 query 可用块拼接绕过 addslashes 转义：占位前3块 + 注入密文块，使 LIKE 闭合并 UNION SELECT password from users。",
+  "applicability": "授权 CTF/Natas 中 AES-CBC 加密的 SQL 查询、引号被转义、可用块拼接的题。",
+  "status": "curated"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "282084d79830803d3460",
+  "title": "运行复盘：Natas 口令在源码/目录列表",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：Natas 口令在源码/目录列表",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-01T11:44:50.652529+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261201_194355.json",
+      "evidence": [
+        {
+          "step": 30,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "e911a7a9a655a0534f6fb7628e9f85f7a77e461d2074911cd385781f478e4a06"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "889b30255a9fa3443a01",
+  "title": "运行复盘：响应正文的 <code> 高亮块包含完整 index.php 源码（含 SQL 查询与 md5 校验），去掉标签后可见",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：响应正文的 <code> 高亮块包含完整 index.php 源码（含 SQL 查询与 md5 校验），去掉标签后可见",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-18T01:55:41.324529+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261118_095344.json",
+      "evidence": [
+        {
+          "step": 30,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "e9e56a9c0fb216112f86d92631e9aa37f88b2944c791f2b81619f052be50a8f3"
+        }
+      ]
+    }
+  ]
+}

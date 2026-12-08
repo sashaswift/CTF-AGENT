@@ -1,0 +1,25 @@
+{
+  "id": "97ca2f8237f2d629882d",
+  "title": "运行复盘：使用%09编码替换空格并读取flag.txt文件",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：使用%09编码替换空格并读取flag.txt文件",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-27T10:49:00.437486+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261127_182654.json",
+      "evidence": [
+        {
+          "step": 40,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "53eaec29e6f6a345d5a8b81d1c3593850c7dc0ffb87d807b1a0b524aec8d08f5"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "7244c5452183c645f4a7",
+  "title": "运行复盘：password 参数进入 SQL 单引号上下文，admin' 会改变查询导致不同响应",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：password 参数进入 SQL 单引号上下文，admin' 会改变查询导致不同响应",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-18T01:33:13.143348+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261118_092908.json",
+      "evidence": [
+        {
+          "step": 38,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "703d30ba6bce3941ba57d75f9904e8513a3dfcc64011194053e4671ba05411d2"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261118_092908_resume_20261118_094948.json",
+      "evidence": [
+        {
+          "step": 38,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "703d30ba6bce3941ba57d75f9904e8513a3dfcc64011194053e4671ba05411d2"
+        }
+      ]
+    }
+  ]
+}

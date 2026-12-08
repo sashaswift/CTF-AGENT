@@ -140,7 +140,9 @@ class BinwalkTool(CtfBaseTool):
         args = self.args_schema(**kwargs)
         file_path = q(args.file_path)
         if args.extract:
-            command = f"mkdir -p {q(args.output_dir)} && binwalk -eM --directory {q(args.output_dir)} {file_path}"
+            # binwalk 提取第三方工具需以 root 运行（--run-as=root），否则报 ModuleException
+            command = (f"mkdir -p {q(args.output_dir)} && "
+                       f"binwalk -eM --run-as=root --directory {q(args.output_dir)} {file_path}")
         else:
             command = f"binwalk {file_path}"
         result = self.executor.run(command, timeout=args.timeout)

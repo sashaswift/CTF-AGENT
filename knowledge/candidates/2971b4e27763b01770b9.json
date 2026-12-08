@@ -1,0 +1,25 @@
+{
+  "id": "2971b4e27763b01770b9",
+  "title": "运行复盘：当前SQL注入载荷被黑名单过滤，需变形绕过",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：当前SQL注入载荷被黑名单过滤，需变形绕过",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-29T11:33:34.767453+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261129_190952.json",
+      "evidence": [
+        {
+          "step": 30,
+          "action": "bypass_lab",
+          "ok": true,
+          "status": null,
+          "exit_code": null,
+          "observation_sha256": "1df68f4caef5e189a4547dab3231a9343d1c1846b07230fa95a2907f0f51836d"
+        }
+      ]
+    }
+  ]
+}

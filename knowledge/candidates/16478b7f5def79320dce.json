@@ -1,0 +1,38 @@
+{
+  "id": "16478b7f5def79320dce",
+  "title": "运行复盘：phar 元数据反序列化可注入 Executor 绕过 md5 校验并执行上传的 php",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：phar 元数据反序列化可注入 Executor 绕过 md5 校验并执行上传的 php",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-07T11:14:05.813216+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261207_191354.json",
+      "evidence": [
+        {
+          "step": 2,
+          "action": "run_python",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "0aab426ffcb4996e47924ce494b38b169884a6be16d381d34abae1e1571bd10a"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261207_232244.json",
+      "evidence": [
+        {
+          "step": 2,
+          "action": "run_python",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "f4c923a0aee75122141e1e87d2fc6514764668b6378d8ac8d42f071a8f515fd2"
+        }
+      ]
+    }
+  ]
+}

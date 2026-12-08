@@ -1,0 +1,25 @@
+{
+  "id": "98373a5c57346c5d9f25",
+  "title": "运行复盘：利用 easy→ez 缩短 2 字节修正序列化长度，使 unserialize 得到 getflag 对象",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：利用 easy→ez 缩短 2 字节修正序列化长度，使 unserialize 得到 getflag 对象",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-18T03:29:08.847753+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261118_112658.json",
+      "evidence": [
+        {
+          "step": 5,
+          "action": "run_python",
+          "ok": false,
+          "status": null,
+          "exit_code": 1,
+          "observation_sha256": "41d9fa28ea49011f9d2a8bf5fa57fcfda234848d9a39b42db88048b507cc8f34"
+        }
+      ]
+    }
+  ]
+}

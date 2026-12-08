@@ -1,0 +1,25 @@
+{
+  "id": "e03a500a1fe0e4ba5803",
+  "title": "运行复盘：flag.php可能包含flag内容",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：flag.php可能包含flag内容",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-27T15:54:30.753475+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261127_235210.json",
+      "evidence": [
+        {
+          "step": 6,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "3711bab59886fa311627e7bc7a856569733645dc643a2993c25795e1315a6431"
+        }
+      ]
+    }
+  ]
+}

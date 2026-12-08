@@ -1,0 +1,25 @@
+{
+  "id": "4d3aa9c4e979341bfa9d",
+  "title": "运行复盘：目标存在 SSRF 漏洞，可访问内网地址",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：目标存在 SSRF 漏洞，可访问内网地址",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-28T06:48:57.198897+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261128_144423.json",
+      "evidence": [
+        {
+          "step": 2,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "4f9f53a27179ff9cf47ff794b10fd4b601ba556d73c92205c464d1555ba06823"
+        }
+      ]
+    }
+  ]
+}

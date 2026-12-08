@@ -1,0 +1,25 @@
+{
+  "id": "a93e0f479f3e860ff8b8",
+  "title": "运行复盘：flag文件可能存在于mysql-files目录下且文件名包含数字或不同扩展名",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：flag文件可能存在于mysql-files目录下且文件名包含数字或不同扩展名",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-28T08:32:01.302491+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261128_161927.json",
+      "evidence": [
+        {
+          "step": 30,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "d0d7667a78b1af2f558ba81074695181d14a53fee267efc7b611b9441040f610"
+        }
+      ]
+    }
+  ]
+}

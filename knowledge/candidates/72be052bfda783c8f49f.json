@@ -1,0 +1,25 @@
+{
+  "id": "72be052bfda783c8f49f",
+  "title": "运行复盘：QR_code.png可能包含通过LSB隐写嵌入的zip数据或flag",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：QR_code.png可能包含通过LSB隐写嵌入的zip数据或flag",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-29T12:01:24.632923+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261129_193933.json",
+      "evidence": [
+        {
+          "step": 30,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "2a035ed70f84579ae16bc52bb95c9b1c88b29df04fa619b76d58234a73e6074b"
+        }
+      ]
+    }
+  ]
+}

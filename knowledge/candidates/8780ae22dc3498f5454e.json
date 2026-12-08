@@ -1,0 +1,25 @@
+{
+  "id": "8780ae22dc3498f5454e",
+  "title": "运行复盘：使用注释拆分绕过黑名单过滤",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：使用注释拆分绕过黑名单过滤",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-27T08:21:23.246888+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261127_160819.json",
+      "evidence": [
+        {
+          "step": 40,
+          "action": "bypass_lab",
+          "ok": true,
+          "status": null,
+          "exit_code": null,
+          "observation_sha256": "4777754b96a01609b07f514692689276db7a7c912fa7dc64e3d50eee7ba1b91b"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "9772c1689702ee397a6d",
+  "title": "运行复盘：已知明文 json_encode 与服务器下发的 base64 cookie 异或可还原固定密钥，伪造 showpassword=yes 后响应会泄露 natas12 口令。",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：已知明文 json_encode 与服务器下发的 base64 cookie 异或可还原固定密钥，伪造 showpassword=yes 后响应会泄露 natas12 口令。",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-02T02:39:26.485843+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261202_103851.json",
+      "evidence": [
+        {
+          "step": 2,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "82212489bf2f55e385d302645004ad490d09f8fdcf1bcf8a4468f5dd3d973324"
+        }
+      ]
+    }
+  ]
+}

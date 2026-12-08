@@ -1,0 +1,25 @@
+{
+  "id": "323a330fb62877ca3e87",
+  "title": "运行复盘：使用 bypass_lab 生成的绕过黑名单的 payload 读取 admin 密码",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：使用 bypass_lab 生成的绕过黑名单的 payload 读取 admin 密码",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-01T11:08:51.646210+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261201_184641.json",
+      "evidence": [
+        {
+          "step": 30,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "535d8a1eeb257fd8a77ad247e0765a675e0f64a987a60bd7f9e8d37d0ff11204"
+        }
+      ]
+    }
+  ]
+}

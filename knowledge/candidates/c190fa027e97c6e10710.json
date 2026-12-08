@@ -1,0 +1,25 @@
+{
+  "id": "c190fa027e97c6e10710",
+  "title": "运行复盘：查询为3列，union select 可回显列位置",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：查询为3列，union select 可回显列位置",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-24T11:58:44.625371+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261124_195749.json",
+      "evidence": [
+        {
+          "step": 12,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "4d1841ccb7a141ad628870fd58f0012a5304ac2a14426a2d1d490c03d89411c8"
+        }
+      ]
+    }
+  ]
+}

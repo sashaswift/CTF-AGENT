@@ -1,0 +1,31 @@
+{
+  "id": "sql-hash-crack-or-pivot",
+  "title": "SQL 登录注入：拿到口令哈希后的“爆破或切换”决策门",
+  "category": "web-sql",
+  "tags": ["sql", "sqli", "登录", "md5", "爆破", "hashcat", "john", "rockyou", "还原明文"],
+  "triggers": [
+    "\\bmd5\\b",
+    "hashcat",
+    "\\bjohn\\b",
+    "password\\.lst",
+    "rockyou",
+    "爆破",
+    "还原明文",
+    "hack admin password",
+    "password is\\s*['\"]",
+    "login success"
+  ],
+  "skill": "sql-injection",
+  "budget": 5,
+  "playbook": [
+    "登录成功页泄漏 `Your password is '<32位hex>'` 时：这是账号口令哈希。直接用 john 爆破该 md5，再用还原的明文登录取 flag；**不要再试 union/load_file**（WAF 常封 union，返回『臭弟弟』类拦截页）",
+    "导出账号哈希后先确认环境：字典路径（/usr/share/wordlists/rockyou.txt、/usr/share/john/password.lst）与工具（john 优先；hashcat 需要 OpenCL/GPU）",
+    "用中等字典跑一次 raw-md5：`john --format=Raw-MD5 --wordlist=/usr/share/wordlists/rockyou.txt <hash>`",
+    "若命中 → 用还原的明文登录拿 flag",
+    "若未命中 → 立即停止爆破并切换假设：查权限（@@secure_file_priv、information_schema.user_privileges 里的 FILE/SUPER）、尝试 INTO OUTFILE、读 mysql.* 库、试其它 load_file 路径、确认 flag 是否真的在登录分支",
+    "不要在无字典/无 OpenCL 的容器里反复跑小爆破；连续 2-3 次未命中就换路线，不要死磕"
+  ],
+  "lesson": "口令哈希不一定可爆破。拿到哈希后先跑一次中等字典；未命中就切换假设而不是死磕。环境缺字典或无 GPU 时，爆破必然失败，尽早转向权限/文件/其它分支。",
+  "applicability": "授权 SQL 登录注入题中，已导出账号口令哈希、需要决定“继续爆破还是切换假设”时使用。",
+  "status": "curated"
+}

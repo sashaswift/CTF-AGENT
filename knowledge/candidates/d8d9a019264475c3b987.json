@@ -1,0 +1,51 @@
+{
+  "id": "d8d9a019264475c3b987",
+  "title": "运行复盘：natas15 只有 username 的 exists oracle，可用 substr(password,N,1) 二分",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：natas15 只有 username 的 exists oracle，可用 substr(password,N,1) 二分",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-02T13:49:00.601477+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261202_214756.json",
+      "evidence": [
+        {
+          "step": 2,
+          "action": "run_python",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "fa9cdb0259c40b86dcb480139edc8e9e64299bfb0b679961cf770ab489a1b3d0"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261205_145223.json",
+      "evidence": [
+        {
+          "step": 2,
+          "action": "run_python",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "bf6f91bfca6a2a07e75bdce9b95b9403984c0cac0c04412dcff8df2c6c653a2c"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261207_221208.json",
+      "evidence": [
+        {
+          "step": 2,
+          "action": "run_python",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "bf6f91bfca6a2a07e75bdce9b95b9403984c0cac0c04412dcff8df2c6c653a2c"
+        }
+      ]
+    }
+  ]
+}

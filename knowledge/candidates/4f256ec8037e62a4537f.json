@@ -1,0 +1,25 @@
+{
+  "id": "4f256ec8037e62a4537f",
+  "title": "运行复盘：1829 字节响应含完整 PHP 源码，完整读取可揭示登录判定与 flag 读取逻辑",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：1829 字节响应含完整 PHP 源码，完整读取可揭示登录判定与 flag 读取逻辑",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-18T01:53:32.287566+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261118_095153.json",
+      "evidence": [
+        {
+          "step": 30,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "fa423ff160b56027ba4f7cc01afb177ae6ae168f1626d03aa443e9d174aa0df8"
+        }
+      ]
+    }
+  ]
+}

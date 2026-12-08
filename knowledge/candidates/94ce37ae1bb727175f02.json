@@ -1,0 +1,25 @@
+{
+  "id": "94ce37ae1bb727175f02",
+  "title": "运行复盘：使用${IFS}替代空格并拼接命令读取flag",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：使用${IFS}替代空格并拼接命令读取flag",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-27T05:53:50.765800+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261127_133812.json",
+      "evidence": [
+        {
+          "step": 10,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "d6d55a9b762234fc25bc8f92880bb537a8e6b42f6ec6dda1ebcf874880d86ebf"
+        }
+      ]
+    }
+  ]
+}

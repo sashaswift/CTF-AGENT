@@ -1,0 +1,32 @@
+{
+  "id": "crypto-cbc-bitflip-injection",
+  "category": "web-crypto",
+  "title": "AES-CBC 位翻转：改变密文某块的上一块来改写解密明文（配合 SQL 注入）",
+  "tags": [
+    "crypto",
+    "web",
+    "AES-CBC",
+    "bit flip",
+    "位翻转",
+    "chosen ciphertext",
+    "PKCS7"
+  ],
+  "triggers": [
+    "AES-128-CBC",
+    "base64",
+    "search.php",
+    "out of sauce",
+    "encrypted"
+  ],
+  "skill": "chosen-ciphertext-bitflip",
+  "budget": 3,
+  "playbook": [
+    "当查询/输入被 AES-CBC 加密后再解密执行（无源码），普通输入里的引号可能被转义或模板固定，直接注入无效——需 CBC 位翻转",
+    "CBC 解密：P[i] = D(C[i]) XOR C[i-1]；改 C[i-1] 的某个字节会按 XOR 改变 P[i]，同时 P[i-1] 变成乱码（让其落在可接受的位置，如 LIKE 模式内）",
+    "若某块 P[i] 完全由我们可控的输入构成（可预测），则 D(C[i]) = P[i] XOR C[i-1] 已知；可令新 C'[i-1] = D(C[i]) XOR 期望字节，把该块明文改成任意 16 字节（如 `' UNION SELECT ...#`），代价是前一块乱码",
+    "单块只能注入 16 字节；多块注入需逐块处理且会连环破坏前块，通常把注入 + `#` 注释收进最后可控块；服务器把转义后明文写进 SQL（引号转成 \\'）时，还需翻转反斜杠字节来“取消转义”"
+  ],
+  "lesson": "AES-CBC 位翻转：控制 P[i] = D(C[i]) XOR C[i-1]，通过改 C[i-1] 改写解密明文实现注入；需可预测块求 D(C[i])，且接受前一块乱码。",
+  "applicability": "授权 CTF 中查询被 AES-CBC 加密后解密执行的题（非 Natas 专用，通用 CBC 位翻转知识）。",
+  "status": "curated"
+}

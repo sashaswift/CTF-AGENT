@@ -1,0 +1,25 @@
+{
+  "id": "0c021666f0fc32920d46",
+  "title": "运行复盘：修正Authorization头后可访问首页源码获取线索",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：修正Authorization头后可访问首页源码获取线索",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-07T11:40:14.084114+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261207_193922.json",
+      "evidence": [
+        {
+          "step": 3,
+          "action": "http_request",
+          "ok": true,
+          "status": 401,
+          "exit_code": 0,
+          "observation_sha256": "17b624445d8e7b337a029e9c812d87e45a1fb5fd9189accc91109f6b9cd6aa40"
+        }
+      ]
+    }
+  ]
+}

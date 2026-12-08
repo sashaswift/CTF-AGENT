@@ -1,0 +1,25 @@
+{
+  "id": "f7e3ca9fefb1960a93b2",
+  "title": "运行复盘：目标入口点存在基本交互或错误反馈",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：目标入口点存在基本交互或错误反馈",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-27T11:33:50.258378+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261127_193336.json",
+      "evidence": [
+        {
+          "step": 1,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "ff81adc72e1f2a9db6558de1a752f4453222b382227f3f015549a181f1f01fa0"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "a57dab0c7ada2464e73f",
+  "title": "运行复盘：flag 表可能非空但 flag 列值为空串，id 列有数据；同时导出 users 全表确认",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：flag 表可能非空但 flag 列值为空串，id 列有数据；同时导出 users 全表确认",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-24T07:56:23.358867+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261124_155335.json",
+      "evidence": [
+        {
+          "step": 40,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "82fb250d8e62c0bf1b86a1e077fe3df83e42391a8fd336d68d959a5b70c176ab"
+        }
+      ]
+    }
+  ]
+}

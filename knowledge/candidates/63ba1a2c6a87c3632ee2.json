@@ -1,0 +1,64 @@
+{
+  "id": "63ba1a2c6a87c3632ee2",
+  "title": "运行复盘：未分类实验",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：未分类实验",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-27T07:03:56.281065+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261127_145156.json",
+      "evidence": [
+        {
+          "step": 40,
+          "action": "bypass_lab",
+          "ok": true,
+          "status": null,
+          "exit_code": null,
+          "observation_sha256": "3fcefcb57c6877e5f4e8211dcf172e8a973c4480bdcf33ba18adb8ca0dadc4c0"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261201_100746.json",
+      "evidence": [
+        {
+          "step": 29,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "63c51f2a5f63b8dc77c635864f8e6fbed0bccecf62a0a779be694c0cbc05d151"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261202_204844.json",
+      "evidence": [
+        {
+          "step": 20,
+          "action": "run_python",
+          "ok": false,
+          "status": null,
+          "exit_code": 1,
+          "observation_sha256": "ab933cdd67335976b012a47b4d494a7a89922c613dc2ef0c4380393cbf4b5057"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261208_204432.json",
+      "evidence": [
+        {
+          "step": 20,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "0bfffeecfa8825841d2626e558df1b66ae1b0008bd7f8eac46a8b1c8d3fdbc9c"
+        }
+      ]
+    }
+  ]
+}

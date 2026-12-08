@@ -1,0 +1,25 @@
+{
+  "id": "d0ab0cf80d4194f3a315",
+  "title": "运行复盘：555 由 select/from/where 关键词触发，version() 不含这些词应能回显",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：555 由 select/from/where 关键词触发，version() 不含这些词应能回显",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-24T12:06:55.523424+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261124_200419.json",
+      "evidence": [
+        {
+          "step": 40,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "129ab7a808f279ece3b1bfd51630ad529f32d8c6e63eeb82f39cd4562a6525d1"
+        }
+      ]
+    }
+  ]
+}

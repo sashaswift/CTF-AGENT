@@ -1,0 +1,25 @@
+{
+  "id": "8f3c1734f829b3faa0cf",
+  "title": "运行复盘：users.txt 文件中包含 natas3 的密码",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：users.txt 文件中包含 natas3 的密码",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-01T11:50:53.010226+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261201_195009.json",
+      "evidence": [
+        {
+          "step": 2,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "1a0fcba6c584ca50b16c6a88d794b157fc53a6634bebc9e0b56691d98dcd75a0"
+        }
+      ]
+    }
+  ]
+}

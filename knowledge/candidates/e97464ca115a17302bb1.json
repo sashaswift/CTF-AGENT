@@ -1,0 +1,25 @@
+{
+  "id": "e97464ca115a17302bb1",
+  "title": "运行复盘：题目.txt 中的内容解码后为 [FLAG]，应提交该 flag",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：题目.txt 中的内容解码后为 [FLAG]，应提交该 flag",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-30T14:14:04.458698+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261130_221110.json",
+      "evidence": [
+        {
+          "step": 5,
+          "action": "submit_flag",
+          "ok": true,
+          "status": null,
+          "exit_code": null,
+          "observation_sha256": "6df2e72e8fd1bb99a910801fd9600d02655e010ee9eb3d38bf908327a92a7d2c"
+        }
+      ]
+    }
+  ]
+}

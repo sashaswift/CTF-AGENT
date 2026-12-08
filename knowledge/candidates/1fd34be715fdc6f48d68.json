@@ -1,0 +1,90 @@
+{
+  "id": "1fd34be715fdc6f48d68",
+  "title": "运行复盘：回到真实入口重新观察",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：回到真实入口重新观察",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-27T11:09:55.173355+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261127_184944.json",
+      "evidence": [
+        {
+          "step": 40,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "0c1db2732889e2799e2f87c119797ee9bf749d86575c1f10f4150eeb7c975e50"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261201_150542.json",
+      "evidence": [
+        {
+          "step": 30,
+          "action": "http_request",
+          "ok": true,
+          "status": 401,
+          "exit_code": 0,
+          "observation_sha256": "1021dd2c7dc821b7cec0943e37d041fe69e2f30c2a2cafc9317276be73ca714b"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261201_205120.json",
+      "evidence": [
+        {
+          "step": 30,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "4bd2fe70a43169018ce5a7ed6058cc28fb689b0147e58ffe94f39f936f033d2e"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261201_223011.json",
+      "evidence": [
+        {
+          "step": 25,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "7603f6cdf5ff5f26c2eee82e2ace185534d4f1cda5785f1a7099c9a08eed5609"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261207_224655.json",
+      "evidence": [
+        {
+          "step": 20,
+          "action": "http_request",
+          "ok": false,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "b39a783aebc997034520972212a23d1ad5792349f0e4bac959d34cc58ed13334"
+        }
+      ]
+    },
+    {
+      "checkpoint": "run_20261208_212047.json",
+      "evidence": [
+        {
+          "step": 20,
+          "action": "http_request",
+          "ok": true,
+          "status": 200,
+          "exit_code": 0,
+          "observation_sha256": "28e25ebe187c2bc0656524328c8d4b132a15e1d335017410ca3fcc2b2375d452"
+        }
+      ]
+    }
+  ]
+}

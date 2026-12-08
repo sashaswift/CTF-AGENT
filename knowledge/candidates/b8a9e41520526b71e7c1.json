@@ -1,0 +1,25 @@
+{
+  "id": "b8a9e41520526b71e7c1",
+  "title": "运行复盘：data:// 执行代码可读取 flag.php 内容，代码中拼接文件名避免小写 php 被 str_replace 替换",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：data:// 执行代码可读取 flag.php 内容，代码中拼接文件名避免小写 php 被 str_replace 替换",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-11-17T12:06:26.789493+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261117_200444.json",
+      "evidence": [
+        {
+          "step": 30,
+          "action": "run_command",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "82441cfcb9bfd0f35e118d381b5a2c473ed6f101c572ac27e85fc4ad00a1f985"
+        }
+      ]
+    }
+  ]
+}

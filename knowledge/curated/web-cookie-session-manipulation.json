@@ -1,0 +1,37 @@
+{
+  "id": "web-cookie-session-manipulation",
+  "category": "web-auth",
+  "title": "Cookie/会话：改 cookie 值、会话固定、PHP session 注入、base64 会话",
+  "tags": [
+    "web",
+    "cookie",
+    "session",
+    "PHPSESSID",
+    "会话固定",
+    "set-cookie",
+    "base64 会话",
+    "越权"
+  ],
+  "triggers": [
+    "PHPSESSID",
+    "set-cookie",
+    "cookie.*修改",
+    "会话固定",
+    "session fixation",
+    "base64.*session",
+    "cookie.*base64",
+    "越权.*cookie"
+  ],
+  "skill": "auth-session",
+  "budget": 5,
+  "playbook": [
+    "改 cookie 值试越权：把 userid/role/level 改成 admin/1，或布尔型 cookie 改 true/1",
+    "会话固定：登录前先用给定 PHPSESSID，登录后劫持该会话",
+    "PHP session：注入 session 值（username|s:5:admin; 格式）构造 admin 会话",
+    "cookie 值可能 base64/异或/序列化编码：先解码看明文再篡改重编码",
+    "登录/角色由 cookie 决定时，直接改 cookie 再刷新看是否生效"
+  ],
+  "status": "curated",
+  "lesson": "cookie 决定权限时，解码看明文（base64/XOR/序列化）→ 篡改关键字段（admin/role/id）→ 重新编码放回，再访问受保护页。",
+  "applicability": "授权 CTF/Natas 中对应场景时使用。"
+}

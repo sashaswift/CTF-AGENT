@@ -1,0 +1,26 @@
+{
+  "id": "web-entry-discovery-404",
+  "title": "通用：根路径 404 / 无有效页面 ⇒ 重试 + 探测真实入口",
+  "category": "web-source-disclosure",
+  "tags": ["web", "入口", "404", "端点", "check.php", "login.php", "index.php", "实例未就绪", "隐藏入口"],
+  "triggers": [
+    "404",
+    "not found",
+    "入口",
+    "根路径.*404",
+    "check.php",
+    "login.php",
+    "找不到.*入口"
+  ],
+  "skill": "source-disclosure",
+  "budget": 3,
+  "playbook": [
+    "根路径连续 404 时先重试几次（DASCTF 实例未就绪会先 404 后拉起），不要立刻认定是命令/SQL 注入",
+    "仍 404 就探测常见入口：check.php / login.php / index.php / home / main.php / flag",
+    "读到页面后先看 `<form action=...>` 与字段名，确定真实处理端点与方法（GET/POST）再判断题型",
+    "不要在 404 或静态根页上对 ?cmd= / ?id= 盲目注入"
+  ],
+  "lesson": "入口 404/静态时，第一目标是把真实端点找出来（重试 + 探测 check.php/login.php/index.php + 读表单），而不是在错误入口上盲注。",
+  "applicability": "授权 CTF 中根路径 404、静态或真实入口在别处的通用情形。",
+  "status": "curated"
+}

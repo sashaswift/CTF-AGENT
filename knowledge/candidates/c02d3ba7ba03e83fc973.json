@@ -1,0 +1,25 @@
+{
+  "id": "c02d3ba7ba03e83fc973",
+  "title": "运行复盘：l0ve1ysq1 或 geekuser 表中存在 flag 字段，union 回显能直接读出数据",
+  "category": "unclassified",
+  "lesson": "待复核实验假设：l0ve1ysq1 或 geekuser 表中存在 flag 字段，union 回显能直接读出数据",
+  "applicability": "自动记录实验索引；不保证题型新颖或假设成立，请查看来源步骤复核。",
+  "status": "candidate",
+  "automatic": true,
+  "created_at": "2026-12-08T13:05:52.221650+00:00",
+  "sources": [
+    {
+      "checkpoint": "run_20261208_205953.json",
+      "evidence": [
+        {
+          "step": 17,
+          "action": "run_python",
+          "ok": true,
+          "status": null,
+          "exit_code": 0,
+          "observation_sha256": "f829c3ca15216d5b43ec4d82300b68ee580c39d1df173ed138719814fd1eaee0"
+        }
+      ]
+    }
+  ]
+}

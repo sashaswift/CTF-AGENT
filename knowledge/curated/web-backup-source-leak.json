@@ -1,0 +1,28 @@
+{
+  "id": "web-backup-source-leak",
+  "title": "源码/备份泄露：.git、.svn、.bak、.swp、www.zip",
+  "category": "web-source-disclosure",
+  "tags": ["web", "源码泄露", ".git", ".svn", "www.zip", ".bak", ".swp", "index.phps", "备份"],
+  "triggers": [
+    "\\.git",
+    "\\.svn",
+    "www\\.zip",
+    "\\.bak",
+    "\\.swp",
+    "index\\.phps",
+    "backup\\.zip",
+    "源码泄露"
+  ],
+  "skill": "source-disclosure",
+  "budget": 5,
+  "playbook": [
+    "依次探测：`/.git/HEAD`、`/.git/config`、`/.svn/entries`、`/index.php.bak`、`/index.php~`、`/index.phps`、`/www.zip`、`/backup.zip`、`/.DS_Store`",
+    ".git 可读则 `git log --oneline` + `git show <hash>` 恢复源码/历史 flag；`.DS_Store` 用工具列出目录",
+    "备份包 www.zip 直接下载解包看源码/flag",
+    "403 绕过：`/.git//HEAD`、`/index.phps/..`、大写、`%2e%2e`、路径参数",
+    "拿到源码后定位登录判定、flag 位置或反序列化入口"
+  ],
+  "lesson": "源码泄露题先探备份/.git/.svn/备份包，能下载就解包拿源码与历史，别停在目录扫描。",
+  "applicability": "授权 CTF 中 CGI 返回源码、备份、403 差异或需要后端源码的场景。",
+  "status": "curated"
+}

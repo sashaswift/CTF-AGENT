@@ -1,0 +1,26 @@
+{
+  "id": "sql-waf-keyword-doublewrite",
+  "title": "SQL 注入：WAF 关键词过滤器双写绕过",
+  "category": "web-sql",
+  "tags": ["sql", "sqli", "waf", "过滤器", "str_ireplace", "双写", "oorr", "blacklist"],
+  "triggers": [
+    "str_ireplace",
+    "blacklist\\s*=\\s*array",
+    "preg_replace",
+    "双写",
+    "\\boorr\\b"
+  ],
+  "skill": "sql-injection",
+  "budget": 3,
+  "playbook": [
+    "拿到黑名单与替换语义后，先用 bypass_lab 求“过滤后仍等价”的 payload",
+    "单趟替换为空的过滤器用双写：oorr→or、ununionion→union、seselectlect→select、flflagag→flag",
+    "替换为空的过滤器会全局删词：password→passwd、information→infmation，写列名时同样要处理",
+    "**只双写真正含黑名单词的标识符**：load_file、table_name 等不含黑名单词的不要多写（looad_file 会变成不存在的函数名→500）",
+    "路径/字符串里的被删词（如路径含 flag）用 0x hex 绕过，或用 bypass_lab verify 过滤后确实正确再发",
+    "按原方法/原编码发送，不要手动再加转义或引号"
+  ],
+  "lesson": "过滤器语义决定绕过方式：单趟、非重叠、替换为空的 str_ireplace 用双写；正则拦截用注释拆分等。先求过滤后等价再发，不要凭记忆手写。常见错误是把不含黑名单词的标识符也双写（如 load_file→looad_file 变成错误函数名），以及路径里含被删词却没转成 hex。",
+  "applicability": "授权 SQL 注入题中，已拿到黑名单/过滤器源码或明显存在关键词过滤时使用。",
+  "status": "curated"
+}
